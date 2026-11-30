@@ -65,57 +65,6 @@
  "owner_id": 138180578,
  "fp": [
   {
-   "x": "34525780b311",
-   "h": [
-    "14715fad",
-    "282e48b6",
-    "29ac6358",
-    "40626b5a",
-    "49966ec5",
-    "4d3bd8bd",
-    "5c50c0dc",
-    "5d589bb1",
-    "84f7d0c4",
-    "900c9427",
-    "9eda3965",
-    "a8843275",
-    "b22760f5",
-    "bb0102f3",
-    "cda1db12",
-    "d26a595c",
-    "f2544c31",
-    "f73b8373"
-   ],
-   "w": [
-    "04fc6878",
-    "21934dc9",
-    "312f5530",
-    "77b05f9a",
-    "7fb441ed",
-    "93b61229",
-    "95eeff6b",
-    "9787ef25",
-    "aa1db17b",
-    "bc29f60b",
-    "d6fe1caf",
-    "e5444b9e",
-    "e664ee69",
-    "f2ecd2b8"
-   ],
-   "m": [
-    "8cb9ee11076c",
-    "9d695051ca89",
-    "789f031b62d9"
-   ],
-   "p": [
-    "fe31153131731315",
-    "bef2123333131b12",
-    "f833332b2e2c2c2e"
-   ],
-   "t": 1795467116,
-   "src": "https://t.me/CloseFriend3/17370"
-  },
-  {
    "x": "caec6207eea2",
    "h": [
     "0817ce9b",
@@ -15826,10 +15775,52 @@
    "m": [],
    "t": 1795997692,
    "src": "https://t.me/Pastwrize/33736"
+  },
+  {
+   "x": "833e73b8bc53",
+   "h": [
+    "1cfd1ccf",
+    "41079269",
+    "44be5caf",
+    "4a70eb14",
+    "590294f9",
+    "5cd25360",
+    "66e1ad34",
+    "6f3cb552",
+    "874365c0",
+    "8d49bb75",
+    "ba721277",
+    "c2af9a84",
+    "d8e20130",
+    "de55e6c8",
+    "df3d3172",
+    "f320e0bc",
+    "f7b3d8b9"
+   ],
+   "w": [
+    "0408425c",
+    "2f8a3ebb",
+    "444e2bbd",
+    "4a82d0ff",
+    "5be27643",
+    "79ff3063",
+    "85a4b14d",
+    "8f98e5a6",
+    "9787ef25",
+    "c7e1f0b8",
+    "ca42618f",
+    "d83169b1",
+    "e664ee69",
+    "ea3d53c9",
+    "eea09733"
+   ],
+   "m": [],
+   "t": 1796001673,
+   "src": "https://t.me/CloseFriend3/17687"
   }
  ],
  "approved": [],
- "next_run_ts": 1796001642.4037046,
+ "next_run_ts": 1796005301.8650095,
  "review_off": false,
  "pending": {
   "e572b81b": {
@@ -15881,7 +15872,6 @@
   }
  },
  "posted_log": [
-  1795740281,
   1795744213,
   1795752486,
   1795756744,
@@ -16076,12 +16066,13 @@
   1795987454,
   1795987495,
   1795989408,
-  1795997692
+  1795997692,
+  1796001673
  ],
  "hb_day": "2026-11-15",
  "stats": {
   "day": "2026-11-30",
-  "posted": 8,
+  "posted": 9,
   "found": 54,
   "seen": 29,
   "skip": {
@@ -16090,9 +16081,9 @@
    "\u0631\u06cc\u067e\u0644\u0627\u06cc": 3,
    "\u0644\u06cc\u0646\u06a9/\u0633\u0627\u06cc\u062a": 1
   },
-  "hd_ok": 4,
+  "hd_ok": 6,
   "by_src": {
-   "f20a53f3a3": 2,
+   "f20a53f3a3": 3,
    "d07f631318": 1,
    "8514b98767": 2,
    "1b77124c19": 1,
@@ -16101,29 +16092,16 @@
   "by_hour": {
    "0": 6,
    "1": 1,
-   "3": 1
+   "3": 1,
+   "4": 1
   },
-  "rounds": 4,
-  "rev_ask": 1
+  "rounds": 5,
+  "rev_ask": 1,
+  "carried": 1
  },
- "arrivals": [
-  [
-   1795997665,
-   11,
-   {
-    "a7439bad46": 1,
-    "f20a53f3a3": 3,
-    "b2a6a8ff4b": 1,
-    "a198fa18c9": 2,
-    "ef680edcd0": 1,
-    "8514b98767": 1,
-    "7f69010262": 1,
-    "d07f631318": 1
-   }
-  ]
- ],
- "last_scan_ts": 1795997665,
- "hv_ts": 1795988067,
+ "arrivals": [],
+ "last_scan_ts": 1796001650,
+ "hv_ts": 1796000496,
  "hv": {
   "7": [
    400,
@@ -16154,16 +16132,16 @@
    4
   ],
   "22": [
-   2950,
-   33
+   3331,
+   36
   ],
   "9": [
    63,
    2
   ],
   "21": [
-   1525,
-   16
+   1818,
+   18
   ],
   "4": [
    1418,
@@ -16432,7 +16410,12 @@
   5284,
   5288,
   5289,
-  5307
+  5307,
+  5341,
+  5342,
+  5343,
+  5344,
+  5345
  ],
  "crisis_mode": "off",
  "crisis_auto": 0,
@@ -16590,101 +16573,31 @@
   "ffvvgyhj"
  ],
  "last_round": {
-  "found": 12,
-  "considered": 8,
+  "found": 0,
+  "considered": 0,
   "posted": 1,
-  "over": 3,
+  "over": 0,
   "appr": 0,
-  "rej": {
-   "\u062a\u0628\u0644\u06cc\u063a": 3,
-   "\u0631\u06cc\u067e\u0644\u0627\u06cc": 1
-  },
+  "rej": {},
   "src": {
-   "a7439bad46": [
-    1,
-    1
-   ],
    "f20a53f3a3": [
-    3,
-    0
-   ],
-   "b2a6a8ff4b": [
-    1,
-    0
-   ],
-   "a198fa18c9": [
-    3,
-    0
-   ],
-   "ef680edcd0": [
-    1,
-    0
-   ],
-   "8514b98767": [
-    1,
-    0
-   ],
-   "7f69010262": [
-    1,
-    0
-   ],
-   "d07f631318": [
-    1,
-    0
+    0,
+    1
    ]
   },
   "crisis": false,
-  "mode": "\u062e\u0648\u062f\u06a9\u0627\u0631 (\u0631\u0648\u0632 \u0639\u0627\u062f\u06cc\u060c \u0633\u0627\u0639\u062a 3: 0 \u062a\u0627 1 \u067e\u0633\u062a \u062f\u0631 \u0633\u0627\u0639\u062a)",
+  "mode": "\u062e\u0648\u062f\u06a9\u0627\u0631 (\u0631\u0648\u0632 \u0639\u0627\u062f\u06cc\u060c \u0633\u0627\u0639\u062a 4: 0 \u062a\u0627 1 \u067e\u0633\u062a \u062f\u0631 \u0633\u0627\u0639\u062a)",
   "target": 1,
-  "why": [
-   [
-    "b2a6a8ff4b",
-    33478,
-    "\u06a9\u0644\u0645\u0647\u200c\u06cc \u062a\u0628\u0644\u06cc\u063a\u0627\u062a\u06cc \u00ab\u0628\u0648\u0646\u0648\u0633\u00bb \u062f\u0627\u0631\u062f (\u0627\u06af\u0631 \u0646\u0645\u06cc\u200c\u062e\u0648\u0627\u0647\u06cc \u062c\u0644\u0648\u06cc\u0634 \u0631\u0627 \u0628\u06af\u06cc\u0631\u062f: /unban \u0628\u0648\u0646\u0648\u0633)"
-   ],
-   [
-    "a198fa18c9",
-    21121,
-    "\u0631\u06cc\u067e\u0644\u0627\u06cc \u0628\u0647 \u067e\u0633\u062a \u062f\u06cc\u06af\u0631\u06cc \u0627\u0633\u062a"
-   ],
-   [
-    "8514b98767",
-    83860,
-    "\u06a9\u0644\u0645\u0647\u200c\u06cc \u062a\u0628\u0644\u06cc\u063a\u0627\u062a\u06cc \u00ab\u0633\u0627\u06cc\u062a\u00bb \u062f\u0627\u0631\u062f (\u0627\u06af\u0631 \u0646\u0645\u06cc\u200c\u062e\u0648\u0627\u0647\u06cc \u062c\u0644\u0648\u06cc\u0634 \u0631\u0627 \u0628\u06af\u06cc\u0631\u062f: /unban \u0633\u0627\u06cc\u062a)"
-   ],
-   [
-    "7f69010262",
-    10494,
-    "\u06a9\u0644\u0645\u0647\u200c\u06cc \u062a\u0628\u0644\u06cc\u063a\u0627\u062a\u06cc \u00ab\u0628\u0648\u0646\u0648\u0633\u00bb \u062f\u0627\u0631\u062f (\u0627\u06af\u0631 \u0646\u0645\u06cc\u200c\u062e\u0648\u0627\u0647\u06cc \u062c\u0644\u0648\u06cc\u0634 \u0631\u0627 \u0628\u06af\u06cc\u0631\u062f: /unban \u0628\u0648\u0646\u0648\u0633)"
-   ],
-   [
-    "f20a53f3a3",
-    17687,
-    "\u062c\u0627 \u0646\u0634\u062f: \u0633\u0642\u0641 1 \u067e\u0633\u062a \u062f\u0631 \u0627\u06cc\u0646 \u062f\u0648\u0631 \u067e\u0631 \u0634\u062f\u0647 \u0628\u0648\u062f"
-   ],
-   [
-    "d07f631318",
-    83568,
-    "\u062c\u0627 \u0646\u0634\u062f: \u0633\u0642\u0641 1 \u067e\u0633\u062a \u062f\u0631 \u0627\u06cc\u0646 \u062f\u0648\u0631 \u067e\u0631 \u0634\u062f\u0647 \u0628\u0648\u062f"
-   ],
-   [
-    "ef680edcd0",
-    19256,
-    "\u062c\u0627 \u0646\u0634\u062f: \u0633\u0642\u0641 1 \u067e\u0633\u062a \u062f\u0631 \u0627\u06cc\u0646 \u062f\u0648\u0631 \u067e\u0631 \u0634\u062f\u0647 \u0628\u0648\u062f"
-   ]
-  ],
-  "ign": {
-   "f20a53f3a3": 2,
-   "a198fa18c9": 2
-  },
-  "carry": 3,
+  "why": [],
+  "ign": {},
+  "carried": 1,
   "sent": [
    [
-    "t.me/Pastwrize/33736",
-    ""
+    "t.me/CloseFriend3/17687",
+    "\u0627\u0632 \u062f\u0648\u0631 \u0642\u0628\u0644 \u0645\u0627\u0646\u062f\u0647 \u0628\u0648\u062f"
    ]
   ],
-  "t": 1795997692
+  "t": 1796001673
  },
  "last_manual": {
   "found": 3,
@@ -16748,40 +16661,6 @@
  "dest_n": 4,
  "dests": [],
  "carry": [
-  {
-   "text": "\u06cc\u0647 \u0637\u0631\u0627\u062d \u0631\u0648\u0633\u06cc \u0628\u0631\u062f\u0627\u0634\u062a\u0647 \u06cc\u0647 \u06a9\u0641\u0634 \u0637\u0631\u0627\u062d\u06cc \u06a9\u0631\u062f\u0647 \u06a9\u0647 \u0646\u0645\u0627\u06cc\u0634\u06af\u0631 \u062f\u0627\u0631\u0646 \u0648 \u0645\u0648\u0642\u0639 \u0631\u0627\u0647 \u0631\u0641\u062a\u0646 \u0628\u0631\u0627\u062a \u0631\u06cc\u0644\u0632 \u067e\u062e\u0634 \u0645\u06cc\u06a9\u0646\u0646!\n\n@Wimapro",
-   "media": [
-    [
-     "video",
-     "https://cdn4.telesco.pe/file/da28802fcd.mp4?token=mJqKV7be6rLu0LvC-lBq1QuJhlTZgUo2HGNU7r5H0i7FPLhJfatBdHloHxdEekIZaryMj6iy9VV3QOaIVzel9D2_8831sK9p2d-dp0PpAe1y0hQIL1ueW18WDuEs11afUidBETTNgosQwWURVyzDdwidnjWI1kOu9jHidEZsvK8AcMXmPHbRwnTAsoix2tLaSLyfEtM_YZ9eiWc8WBAbdcajL8a-GWnIBASafrjOG6eo8F0E7tCKhSD_OtN1-kOoi8UaD6YqDFlMJX27p0HLqpnlgy3srjheoon06B1eUu1r1dH6p4GUC4_xV_DfmlrSUvoRFxqOooo75r02dHOnQg"
-    ],
-    [
-     "video",
-     "https://cdn4.telesco.pe/file/09c223998a.mp4?token=Rd_Wr-s2uf3eLo-LdLEDBmI94ZEpXCVNRmgC5Lm4izsRY-FBuYVSEmdL2-kggHlU7Ki_uZUgFbGvC-fS4kXJxzRAmIgcqJgnZZQb8YnAYeVVdTirg_O-K-d49X3fYzoWghKdH17vp_o_csryT-2kt--lBOICF14yXPlkpU8bNVePYtW_Ff2zuGHFiou7s56wwZyS2m8yz4rTa9GoYDMeC7AvHmbR15wTbcpSLxUFcEHgQQ_YC2Xpqd1Ja0bHuycbn2HB_ip4hqgWLm0z7rcsucC3mxHbuqN3FSmavF3fFz-u9w2ZDcuNVyCUwAw1ER_Te-heKGw5VX2qmaVuaFHKbQ"
-    ],
-    [
-     "photo",
-     "https://cdn4.telesco.pe/file/m1Ii3UmB5-_YUj1-DB_AknO45pjdxi2B17MGUREdRNazxo0n2wthbworBKyiiJUMMmIze1mK3OrOepMWS6BiQIvqKhGIEjvHucJG3qywVzKOfmS7-kCsRRIy4u5eLRNijyKTR2Yy8HpxH2b0RBH4zCma_Ozeq4v3nYSw3dEr-YM619Gqj5gqhryKop3xRKaZfyuQA-JAi3MQnoNIfc_TBCyS_-mB9YkMbnxjhbfP-EQuJbPjypBiDPpnx1jc2EpWdLS5mVvVtWw2tX-pWPDyfgPNaKsfMa6uJv1oGisYloFmOvKIPg8yhEgloHOxJhh7hhnEZP2qb3qa3lJh23-T5A.jpg"
-    ],
-    [
-     "photo",
-     "https://cdn4.telesco.pe/file/KAExhji_3Xe2xKKWaEXnDpG6cjBn-djsKICfLZpTYY0H9Nzq5a0uh-mTwxvDw1OYJ717j-CqQkAtDBZQfQU1B2C-RegmAhwYG0EtZ_xp8nl0bcy3pPUHgHlwgpdPv_YCmvnha3wdRtLMijCndep3MbN2Ks8ob-kA5LNJPFp0Jh9ZfrthvpUoqdaZg_FlJ0G-Fi3JwQdB0VnyJ6AMWrbkB9Sn-jHiwP1b39RIWOqteRRmzwYotwAzIpKZ-IBUHxRIDdFTXdpwZvmZpVMC14VxA_jhPlFGRoYRmVrPIMxqdrWL0vGhQWPqd8beJwZPwHfVpsaukTuR07HnAitDE-lm5A.jpg"
-    ]
-   ],
-   "t": 1795997665,
-   "link": "t.me/CloseFriend3/17687",
-   "key": "f20a53f3a3",
-   "ps": {
-    "https://cdn4.telesco.pe/file/m1Ii3UmB5-_YUj1-DB_AknO45pjdxi2B17MGUREdRNazxo0n2wthbworBKyiiJUMMmIze1mK3OrOepMWS6BiQIvqKhGIEjvHucJG3qywVzKOfmS7-kCsRRIy4u5eLRNijyKTR2Yy8HpxH2b0RBH4zCma_Ozeq4v3nYSw3dEr-YM619Gqj5gqhryKop3xRKaZfyuQA-JAi3MQnoNIfc_TBCyS_-mB9YkMbnxjhbfP-EQuJbPjypBiDPpnx1jc2EpWdLS5mVvVtWw2tX-pWPDyfgPNaKsfMa6uJv1oGisYloFmOvKIPg8yhEgloHOxJhh7hhnEZP2qb3qa3lJh23-T5A.jpg": [
-     "CloseFriend3",
-     17689
-    ],
-    "https://cdn4.telesco.pe/file/KAExhji_3Xe2xKKWaEXnDpG6cjBn-djsKICfLZpTYY0H9Nzq5a0uh-mTwxvDw1OYJ717j-CqQkAtDBZQfQU1B2C-RegmAhwYG0EtZ_xp8nl0bcy3pPUHgHlwgpdPv_YCmvnha3wdRtLMijCndep3MbN2Ks8ob-kA5LNJPFp0Jh9ZfrthvpUoqdaZg_FlJ0G-Fi3JwQdB0VnyJ6AMWrbkB9Sn-jHiwP1b39RIWOqteRRmzwYotwAzIpKZ-IBUHxRIDdFTXdpwZvmZpVMC14VxA_jhPlFGRoYRmVrPIMxqdrWL0vGhQWPqd8beJwZPwHfVpsaukTuR07HnAitDE-lm5A.jpg": [
-     "CloseFriend3",
-     17690
-    ]
-   }
-  },
   {
    "text": "\u062e\u0628 \u062f\u06cc\u06af\u0647 \u0647\u0645\u0647 \u0645\u0634\u06a9\u0644\u0627\u062a \u062d\u0644 \u0634\u062f\n\n@Wimapro",
    "media": [
@@ -16925,7 +16804,7 @@
    "st": "added"
   }
  },
- "last_kind": "text",
+ "last_kind": "media",
  "sugg_ts": 1795937402,
  "origins": {
   "4753": {
@@ -19771,6 +19650,26 @@
   "5360": {
    "l": "https://t.me/Pastwrize/33736",
    "t": 1795997692,
+   "me": false
+  },
+  "5361": {
+   "l": "https://t.me/CloseFriend3/17687",
+   "t": 1796001673,
+   "me": false
+  },
+  "5362": {
+   "l": "https://t.me/CloseFriend3/17687",
+   "t": 1796001673,
+   "me": false
+  },
+  "5363": {
+   "l": "https://t.me/CloseFriend3/17687",
+   "t": 1796001673,
+   "me": false
+  },
+  "5364": {
+   "l": "https://t.me/CloseFriend3/17687",
+   "t": 1796001673,
    "me": false
   }
  },
