@@ -64,82 +64,9 @@
    "last_id": 126477
   }
  },
- "update_offset": 774952234,
+ "update_offset": 774952235,
  "owner_id": 138180578,
  "fp": [
-  {
-   "x": "74c0a29ecc06",
-   "m": [
-    "2a1d43e55bda"
-   ],
-   "p": [
-    "e5acabab2a3dccdc"
-   ],
-   "t": 1795699125,
-   "src": "https://t.me/CottageOrg/83683"
-  },
-  {
-   "x": "3addeb457c81",
-   "h": [
-    "0a9620cb",
-    "10676753",
-    "199c57bf",
-    "2334fbd8",
-    "301cba7a",
-    "3658bb06",
-    "427f4139",
-    "4c7ade88",
-    "55bd0cdf",
-    "571cf8b3",
-    "5d70b880",
-    "65870f36",
-    "65d28bfe",
-    "69e56893",
-    "6acf09f3",
-    "71c4aff5",
-    "73d6c746",
-    "7530bf2a",
-    "79c311e0",
-    "7bff9924",
-    "81b84801",
-    "8694a92d",
-    "8aa1939c",
-    "b55beccc",
-    "b64f7ff0",
-    "b6d556b0",
-    "bbc9f576",
-    "df25262e",
-    "e2122b63",
-    "fa1d0504"
-   ],
-   "w": [
-    "07e64721",
-    "0803df4f",
-    "11a3826e",
-    "182c6094",
-    "217c8491",
-    "24df8d6c",
-    "2f0cb0f0",
-    "3fd1a561",
-    "50114cc7",
-    "5e8786a6",
-    "6559ddec",
-    "719ed68e",
-    "9cf96e21",
-    "9d06cd29",
-    "ab047d9a",
-    "ac163ad8",
-    "c3cd1f72",
-    "c3fa4a23",
-    "d3ae8145",
-    "ec7fff34",
-    "f5668e5b",
-    "f9a65637"
-   ],
-   "m": [],
-   "t": 1795699168,
-   "src": "https://t.me/Daneshjoo/123451"
-  },
   {
    "x": "2867ec7fb2f8",
    "h": [
@@ -15142,7 +15069,27 @@
    "src": "https://t.me/Daneshjoo/123725"
   }
  ],
- "approved": [],
+ "approved": [
+  {
+   "text": "@Wimapro",
+   "media": [
+    [
+     "video",
+     "tgfile:BAACAgQAAxkBAAIGe2sQX8Xnot7MpTUTmzByeoB1ndsVAALBCwACz0PkUfOvvnLdf-FePQQ"
+    ]
+   ],
+   "t": 1796235205,
+   "fwd": true,
+   "pid": "aef453d9",
+   "fp": {
+    "m": [
+     "bd63ed97e5ca"
+    ],
+    "man": true
+   },
+   "mid": 1659
+  }
+ ],
  "next_run_ts": 1796235290.0067108,
  "review_off": false,
  "pending": {
@@ -15164,9 +15111,6 @@
   }
  },
  "posted_log": [
-  1795975842,
-  1795975863,
-  1795975904,
   1795978330,
   1795978424,
   1795978482,
