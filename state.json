@@ -64,7 +64,7 @@
    "last_id": 126477
   }
  },
- "update_offset": 774952231,
+ "update_offset": 774952232,
  "owner_id": 138180578,
  "fp": [
   {
@@ -15150,11 +15150,8 @@
    "src": "https://t.me/Pastwrize/33768"
   }
  ],
- "approved": [],
- "next_run_ts": 1796230844.6687517,
- "review_off": false,
- "pending": {
-  "043e51a6": {
+ "approved": [
+  {
    "text": "\u0628\u0627\u0646\u0648 \u0644\u0627\u0631\u0646 \u062d\u0627\u0645\u062f\u0650\u0646 \u0627\u0632 \u062f\u0627\u0641\u0627\u06cc \u0633\u06a9\u0633\u06cc \u0627\u0648\u0646\u0644\u06cc \u0641\u0646\u0632 \ud83e\udd24\ud83d\ude0d\n\n\ud83d\udfe5 <a href=\"https://www.instagram.com/laurenhamden?avpt=MXZoZjVvNGhreTFvdg==\">\u0627\u06cc\u0646\u0633\u062a\u06af\u0631\u0627\u0645 \u0628\u0627\u0646\u0648 </a>\n\n@Wimapro",
    "media": [
     [
@@ -15174,13 +15171,16 @@
      "https://cdn4.telesco.pe/file/tONwBxQ25YFC2bLMZIqrWGxltJg-ntraWwGFzI1i9S999xCL3GP2L-qHTmNwipd-MEvR0nZn_xq1H449Oj8ALuoEGCURTb3ULOlEHW3Efnyw1vIBC4WlSCYvmyR2t3pezzfwAa4MXiBm5XQJB6DjIMmt-losWkejR6Ou3wXOQIft8V4nXYu3J4-ha1lI3AIZhDtKlEDwfFKnvnD1fFosmSq7AoGrCvF7t_g2wwUFpA3D57tfDaFiMwJ-QQPD488WaR7hBZwWTYyI_-JmXP148v3R258OgdZ5BYWE_fvIbAO9b9sIchGuydPA-c8s9Juxp2__F7R1rZtDvWNpt4EKYg.jpg"
     ]
    ],
-   "t": 1796224402,
+   "t": 1796229756,
    "link": "https://t.me/SporteHub/15165",
    "mid": 1651,
    "chat": 138180578,
    "ask": "\u261d\ufe0f \u0627\u06cc\u0646 \u067e\u0633\u062a \u0645\u0634\u06a9\u0648\u06a9 \u0628\u0647 \u062a\u0628\u0644\u06cc\u063a \u0628\u0648\u062f (\u0622\u062f\u0631\u0633 \u0633\u0627\u06cc\u062a \u06cc\u0627 \u0627\u067e \u062f\u0627\u0631\u062f: instagram.com (\u067e\u0633\u062a\u200c\u0647\u0627\u06cc \u062f\u0627\u0631\u0627\u06cc \u0622\u062f\u0631\u0633 \u0633\u0627\u06cc\u062a \u0627\u0631\u0633\u0627\u0644 \u0646\u0645\u06cc\u200c\u0634\u0648\u0646\u062f)) \u0627\u0632 \u06a9\u0627\u0646\u0627\u0644 SporteHub.\n\u0627\u0631\u0633\u0627\u0644 \u0634\u0648\u062f\u061f\n(\u0627\u06af\u0631 \u062a\u0627 \u06f2\u06f4 \u0633\u0627\u0639\u062a \u062c\u0648\u0627\u0628 \u0646\u062f\u0647\u06cc\u062f\u060c \u062e\u0648\u062f\u06a9\u0627\u0631 \u0631\u062f \u0645\u06cc\u200c\u0634\u0648\u062f.)\n\n\ud83d\udd17 \u06a9\u0627\u0646\u0627\u0644 \u0645\u0628\u062f\u0623: https://t.me/SporteHub\n\ud83d\udd17 \u0644\u06cc\u0646\u06a9/\u0622\u06cc\u200c\u062f\u06cc\u0650 \u062f\u0627\u062e\u0644 \u067e\u0633\u062a: instagram.com"
   }
- },
+ ],
+ "next_run_ts": 1796230844.6687517,
+ "review_off": false,
+ "pending": {},
  "posted_log": [
   1795971446,
   1795971469,
@@ -15420,7 +15420,8 @@
   "hd_web": 1,
   "hd_why": {
    "no_photo": 1
-  }
+  },
+  "rev_ok": 1
  },
  "arrivals": [
   [
@@ -15454,7 +15455,7 @@
   ]
  ],
  "last_scan_ts": 1796228940,
- "hv_ts": 1796218490,
+ "hv_ts": 1796229308,
  "hv": {
   "7": [
    1560,
