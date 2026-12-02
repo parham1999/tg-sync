@@ -64,62 +64,9 @@
    "last_id": 126477
   }
  },
- "update_offset": 774952232,
+ "update_offset": 774952233,
  "owner_id": 138180578,
  "fp": [
-  {
-   "x": "439c07cf1ccd",
-   "m": [
-    "7902a6ecff34",
-    "5b267bbb539d"
-   ],
-   "p": [
-    "0201070706180100",
-    "49030f8f9b8083b2"
-   ],
-   "t": 1795695132,
-   "src": "https://t.me/Khartox/9165"
-  },
-  {
-   "x": "12b3b20a80c8",
-   "m": [
-    "8e88b89d138d"
-   ],
-   "v": [
-    [
-     "537c5d061c4b63e1",
-     14
-    ]
-   ],
-   "t": 1795697217,
-   "src": "https://t.me/stopirani/2411"
-  },
-  {
-   "x": "e7072ec46a6a",
-   "h": [
-    "1842fe6c",
-    "7790e266",
-    "83f4cff7",
-    "93fcf017",
-    "9b774b8f",
-    "c23ff974",
-    "c2e6b455",
-    "ff5fbb65"
-   ],
-   "w": [
-    "4086a71c",
-    "50ab14dc",
-    "5e3fe458",
-    "6c3c0a29",
-    "73584904",
-    "b953d2df",
-    "d1610d15",
-    "edc8f403"
-   ],
-   "m": [],
-   "t": 1795697244,
-   "src": "https://t.me/furuuqq/8095"
-  },
   {
    "x": "74c0a29ecc06",
    "m": [
@@ -15130,7 +15077,27 @@
    "src": "https://t.me/Radiokocsher/83601"
   }
  ],
- "approved": [],
+ "approved": [
+  {
+   "text": "@Wimapro",
+   "media": [
+    [
+     "video",
+     "tgfile:BAACAgQAAxkBAAIGdGsQUx15ETLgrLTp0Fo5OCmfcAQBAAI4JAACTyd5UBCgdYlX880SPQQ"
+    ]
+   ],
+   "t": 1796231966,
+   "fwd": true,
+   "pid": "1d6bac72",
+   "fp": {
+    "m": [
+     "a6bc72be6b03"
+    ],
+    "man": true
+   },
+   "mid": 1652
+  }
+ ],
  "next_run_ts": 1796232843.1728852,
  "review_off": false,
  "pending": {},
