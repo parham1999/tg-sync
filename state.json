@@ -64,7 +64,7 @@
    "last_id": 126634
   }
  },
- "update_offset": 774952295,
+ "update_offset": 774952298,
  "owner_id": 138180578,
  "fp": [
   {
@@ -15534,6 +15534,16 @@
    ],
    "t": 1796416652,
    "src": "https://t.me/ParsTwt/18215"
+  },
+  {
+   "m": [
+    "f55a51ea860d"
+   ],
+   "man": true,
+   "t": 1796417742,
+   "pid": "80eea5b9",
+   "me": true,
+   "src": ""
   }
  ],
  "approved": [
@@ -15583,25 +15593,6 @@
     "man": true
    },
    "mid": 1812
-  },
-  {
-   "text": "@Wimapro",
-   "media": [
-    [
-     "video",
-     "tgfile:BAACAgQAAxkBAAIHFmsTKMmXRAJGs1SuyBUZyEz4OT82AAJLIwAC-0VgUI5O9HHvzaoiPQQ"
-    ]
-   ],
-   "t": 1796417737,
-   "fwd": true,
-   "pid": "80eea5b9",
-   "fp": {
-    "m": [
-     "f55a51ea860d"
-    ],
-    "man": true
-   },
-   "mid": 1814
   }
  ],
  "next_run_ts": 1796418873.9815352,
@@ -15815,12 +15806,13 @@
   1796414612,
   1796414647,
   1796416623,
-  1796416652
+  1796416652,
+  1796417742
  ],
  "hb_day": "2026-11-15",
  "stats": {
   "day": "2026-12-05",
-  "posted": 2,
+  "posted": 3,
   "found": 9,
   "seen": 7,
   "skip": {
@@ -15832,10 +15824,11 @@
    "3ea375f9c9": 1
   },
   "by_hour": {
-   "0": 2
+   "0": 3
   },
   "hd_ok": 1,
-  "rounds": 1
+  "rounds": 1,
+  "fwd": 1
  },
  "arrivals": [
   [
@@ -16271,23 +16264,6 @@
   }
  },
  "undo": {
-  "1d6bac72": {
-   "ids": [
-    [
-     "@Wimapro",
-     5564
-    ]
-   ],
-   "t": 1796232879
-  },
-  "aef453d9": {
-   "ids": [],
-   "t": 1796235335
-  },
-  "6b68d200": {
-   "ids": [],
-   "t": 1796237354
-  },
   "e93bdd57": {
    "ids": [
     [
@@ -16532,6 +16508,15 @@
     ]
    ],
    "t": 1796392351
+  },
+  "80eea5b9": {
+   "ids": [
+    [
+     "@Wimapro",
+     5781
+    ]
+   ],
+   "t": 1796417742
   }
  },
  "src_del": [
@@ -19681,6 +19666,11 @@
    "l": "https://t.me/ParsTwt/18215",
    "t": 1796416652,
    "me": false
+  },
+  "5781": {
+   "l": "",
+   "t": 1796417742,
+   "me": true
   }
  },
  "ban_words": [
@@ -22952,5 +22942,5 @@
    "moviecottage"
   ]
  },
- "await_src": 1795514279
+ "await_src": 1796417750
 }
