@@ -64,19 +64,9 @@
    "last_id": 126608
   }
  },
- "update_offset": 774952273,
+ "update_offset": 774952274,
  "owner_id": 138180578,
  "fp": [
-  {
-   "m": [
-    "0f155f6a75aa"
-   ],
-   "man": true,
-   "t": 1795805176,
-   "pid": "1b69ce93",
-   "me": true,
-   "src": ""
-  },
   {
    "x": "8b42d4cbbc13",
    "h": [
@@ -15470,7 +15460,27 @@
    "src": "https://t.me/Daneshjoo/123784"
   }
  ],
- "approved": [],
+ "approved": [
+  {
+   "text": "\u0633\u0644\u0627\u0645 \u0631\u0641\u0642\u0627\u06cc \u062c\u0627\u0646\n\n@Wimapro",
+   "media": [
+    [
+     "video",
+     "tgfile:BAACAgQAAxkBAAIG4GsSXJAwpwwCNWIH7AZNh_T6cv10AAKBIAACYtmRUIhGyZhpRDjqPQQ"
+    ]
+   ],
+   "t": 1796365456,
+   "fwd": true,
+   "pid": "ffaadb05",
+   "fp": {
+    "m": [
+     "a221b8472e83"
+    ],
+    "man": true
+   },
+   "mid": 1760
+  }
+ ],
  "next_run_ts": 1796365866.2067864,
  "review_off": false,
  "pending": {
@@ -15503,8 +15513,6 @@
   }
  },
  "posted_log": [
-  1796105866,
-  1796105915,
   1796108160,
   1796108181,
   1796110620,
