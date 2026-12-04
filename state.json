@@ -64,7 +64,7 @@
    "last_id": 126608
   }
  },
- "update_offset": 774952274,
+ "update_offset": 774952275,
  "owner_id": 138180578,
  "fp": [
   {
@@ -15458,29 +15458,19 @@
    ],
    "t": 1796363544,
    "src": "https://t.me/Daneshjoo/123784"
-  }
- ],
- "approved": [
+  },
   {
-   "text": "\u0633\u0644\u0627\u0645 \u0631\u0641\u0642\u0627\u06cc \u062c\u0627\u0646\n\n@Wimapro",
-   "media": [
-    [
-     "video",
-     "tgfile:BAACAgQAAxkBAAIG4GsSXJAwpwwCNWIH7AZNh_T6cv10AAKBIAACYtmRUIhGyZhpRDjqPQQ"
-    ]
+   "m": [
+    "a221b8472e83"
    ],
-   "t": 1796365456,
-   "fwd": true,
+   "man": true,
+   "t": 1796365470,
    "pid": "ffaadb05",
-   "fp": {
-    "m": [
-     "a221b8472e83"
-    ],
-    "man": true
-   },
-   "mid": 1760
+   "me": true,
+   "src": ""
   }
  ],
+ "approved": [],
  "next_run_ts": 1796365866.2067864,
  "review_off": false,
  "pending": {
@@ -15710,12 +15700,13 @@
   1796355068,
   1796358822,
   1796361111,
-  1796363544
+  1796363544,
+  1796365470
  ],
  "hb_day": "2026-11-15",
  "stats": {
   "day": "2026-12-04",
-  "posted": 16,
+  "posted": 17,
   "found": 39,
   "seen": 29,
   "skip": {
@@ -15748,11 +15739,12 @@
    "4": 1,
    "7": 1,
    "8": 2,
-   "9": 1
+   "9": 2
   },
   "rev_no": 1,
   "rounds": 9,
-  "carried": 3
+  "carried": 3,
+  "fwd": 1
  },
  "arrivals": [
   [
@@ -16175,51 +16167,6 @@
   }
  },
  "undo": {
-  "53ad3ca6": {
-   "ids": [
-    [
-     "@Wimapro",
-     5458
-    ]
-   ],
-   "t": 1796120960
-  },
-  "e90170e3": {
-   "ids": [
-    [
-     "@Wimapro",
-     5459
-    ]
-   ],
-   "t": 1796123025
-  },
-  "4afcb826": {
-   "ids": [
-    [
-     "@Wimapro",
-     5461
-    ]
-   ],
-   "t": 1796125247
-  },
-  "56aaf778": {
-   "ids": [
-    [
-     "@Wimapro",
-     5475
-    ]
-   ],
-   "t": 1796140762
-  },
-  "cead9cd8": {
-   "ids": [
-    [
-     "@Wimapro",
-     5476
-    ]
-   ],
-   "t": 1796140811
-  },
   "1d6bac72": {
    "ids": [
     [
@@ -16389,6 +16336,15 @@
     ]
    ],
    "t": 1796317929
+  },
+  "ffaadb05": {
+   "ids": [
+    [
+     "@Wimapro",
+     5711
+    ]
+   ],
+   "t": 1796365470
   }
  },
  "src_del": [
@@ -16642,21 +16598,6 @@
  "last_kind": "media",
  "sugg_ts": 1796283017,
  "origins": {
-  "5120": {
-   "l": "https://t.me/Khartox/9181",
-   "t": 1795759152,
-   "me": false
-  },
-  "5121": {
-   "l": "https://t.me/Khartox/9181",
-   "t": 1795759152,
-   "me": false
-  },
-  "5122": {
-   "l": "https://t.me/SourceShit/33436",
-   "t": 1795759210,
-   "me": false
-  },
   "5123": {
    "l": "https://t.me/FilmFarsiOrg/26152",
    "t": 1795761412,
@@ -19391,6 +19332,11 @@
    "l": "https://t.me/Daneshjoo/123784",
    "t": 1796363544,
    "me": false
+  },
+  "5711": {
+   "l": "",
+   "t": 1796365471,
+   "me": true
   }
  },
  "ban_words": [
