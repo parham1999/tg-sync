@@ -76,42 +76,9 @@
    "last_id": 25710
   }
  },
- "update_offset": 774952337,
+ "update_offset": 774952339,
  "owner_id": 138180578,
  "fp": [
-  {
-   "x": "06490fc68192",
-   "m": [
-    "aa6adda73126"
-   ],
-   "p": [
-    "681c9c4c26d68e7a"
-   ],
-   "man": true,
-   "pid": "fadc0adc",
-   "t": 1796025582,
-   "src": "",
-   "me": true
-  },
-  {
-   "x": "b5db594615cd",
-   "h": [
-    "00e879f2",
-    "032c0454",
-    "1dda04e5",
-    "70176a7f",
-    "9d004866",
-    "b8a3b71b",
-    "dbfbb1f9",
-    "ea1501ae"
-   ],
-   "m": [],
-   "man": true,
-   "pid": "dec51259",
-   "t": 1796025626,
-   "src": "",
-   "me": true
-  },
   {
    "x": "c7e5a9e8697c",
    "h": [
@@ -15946,7 +15913,78 @@
    "src": "https://t.me/dodollism/21301"
   }
  ],
- "approved": [],
+ "approved": [
+  {
+   "text": "\u0646\u0645\u0627\u06cc\u06cc \u0627\u0632 \u062f\u0627\u0646\u0634\u06af\u0627\u0647 \u0627\u0631\u0648\u0645\u06cc\u0647 \u062f\u0631 \u067e\u0627\u06cc\u06cc\u0632\n\n@Wimapro",
+   "media": [
+    [
+     "photo",
+     "tgfile:AgACAgQAAxkBAAIHeGsVa6l5B9Y5WOcEZzPq0FhZTPcpAAKUtjEbdlX8Uj1EpmRusCRGAQADAgADeQADPQQ"
+    ]
+   ],
+   "t": 1796565929,
+   "fwd": true,
+   "pid": "c13b37f2",
+   "fp": {
+    "x": "26b546883c35",
+    "m": [
+     "7b241925a199"
+    ],
+    "p": [
+     "0e0e0f0f0f8f0f0e"
+    ],
+    "man": true
+   },
+   "mid": 1912
+  },
+  {
+   "text": "\u0627\u06af\u0631 \u0622\u0628 \u062f\u0647\u0646\u062a \u0631\u0648 \u0642\u0648\u0631\u062a \u0645\u06cc\u062f\u0647 \u0648 \u06af\u0644\u0648\u062a \u062f\u0631\u062f \u0646\u0645\u06cc\u06a9\u0646\u0647 \u0647\u0645\u06cc\u0646 \u0627\u0644\u0627\u0646 \u062e\u062f\u0627\u0631\u0648\u0634\u06a9\u0631 \u06a9\u0646 \u06a9\u0647 \u062e\u06cc\u0644\u06cc\u0627 \u0627\u0644\u0627\u0646 \u0645\u0631\u06cc\u0636\u0646.\n\n- karbarmamoli\n\n@Wimapro",
+   "media": [],
+   "t": 1796565934,
+   "fwd": true,
+   "pid": "87ace513",
+   "fp": {
+    "x": "3eb5f4a26274",
+    "h": [
+     "19c78c67",
+     "2818290f",
+     "43961bc7",
+     "54fb28fd",
+     "5f7814cd",
+     "632c7fd6",
+     "6af9e0c9",
+     "83b21832",
+     "960eda7f",
+     "9d20537a",
+     "c3f81ecb",
+     "c4d41acd",
+     "cbe6da03",
+     "d1ee6553",
+     "d554d84b",
+     "e9098b98",
+     "fabbd761"
+    ],
+    "w": [
+     "02a32098",
+     "3d037872",
+     "443e6851",
+     "49f2ed95",
+     "51be254e",
+     "65c1d0c9",
+     "725da20b",
+     "7498e147",
+     "94ec822c",
+     "99d7cb9f",
+     "c027f6f7",
+     "d46b11cc",
+     "e0c067cc"
+    ],
+    "m": [],
+    "man": true
+   },
+   "mid": 1914
+  }
+ ],
  "next_run_ts": 1796567130.2248056,
  "review_off": false,
  "pending": {
@@ -15968,9 +16006,6 @@
   }
  },
  "posted_log": [
-  1796306121,
-  1796306170,
-  1796306206,
   1796308611,
   1796308650,
   1796308692,
