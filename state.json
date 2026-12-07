@@ -15973,7 +15973,7 @@
   }
  ],
  "approved": [],
- "next_run_ts": 1796605997.1127975,
+ "next_run_ts": 1796609713.9124575,
  "review_off": false,
  "pending": {
   "1dfe4d39": {
@@ -16235,7 +16235,7 @@
   "fwd": 2
  },
  "arrivals": [],
- "last_scan_ts": 1796605860,
+ "last_scan_ts": 1796606019,
  "hv_ts": 1796598656,
  "hv": {
   "7": [
@@ -16930,30 +16930,19 @@
   "iShiyaf"
  ],
  "last_round": {
-  "found": 1,
-  "considered": 1,
-  "posted": 1,
+  "t": 1796606035,
+  "found": 0,
+  "considered": 0,
+  "posted": 0,
   "over": 0,
   "appr": 0,
   "rej": {},
-  "src": {
-   "45bad7855f": [
-    1,
-    1
-   ]
-  },
+  "src": {},
   "crisis": false,
-  "mode": "\u062e\u0648\u062f\u06a9\u0627\u0631 (\u0631\u0648\u0632 \u0639\u0627\u062f\u06cc\u060c \u0633\u0627\u0639\u062a 3: 0 \u062a\u0627 1 \u067e\u0633\u062a \u062f\u0631 \u0633\u0627\u0639\u062a)",
-  "target": 1,
+  "mode": "\u062e\u0648\u062f\u06a9\u0627\u0631 (\u0631\u0648\u0632 \u0639\u0627\u062f\u06cc\u060c \u0633\u0627\u0639\u062a 4: 0 \u062a\u0627 1 \u067e\u0633\u062a \u062f\u0631 \u0633\u0627\u0639\u062a)",
+  "target": 0,
   "why": [],
-  "ign": {},
-  "sent": [
-   [
-    "t.me/WryVur/127069",
-    ""
-   ]
-  ],
-  "t": 1796602042
+  "ign": {}
  },
  "last_manual": {
   "found": 0,
