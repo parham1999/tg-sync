@@ -80,46 +80,6 @@
  "owner_id": 138180578,
  "fp": [
   {
-   "x": "2d264316304a",
-   "h": [
-    "002d81c4",
-    "350c2d95",
-    "393bc2c3",
-    "3f6bc569",
-    "46cf53c0",
-    "4b69ecef",
-    "5b6167a9",
-    "6196028a",
-    "729d5a5b",
-    "914cc4ab",
-    "91a45959",
-    "bb530598",
-    "c20e61b0",
-    "d095f641",
-    "eea27112",
-    "f83ed516"
-   ],
-   "w": [
-    "06b7a1b1",
-    "09669a09",
-    "0f3795ff",
-    "30c57d01",
-    "4086a71c",
-    "5494ade5",
-    "65e450f8",
-    "757a86ea",
-    "a62c225e",
-    "bf742c5a",
-    "cb4d48bb",
-    "dca458a2",
-    "ebcae731",
-    "fbdbb94c"
-   ],
-   "m": [],
-   "t": 1796064766,
-   "src": "https://t.me/MiowPhone/19279"
-  },
-  {
    "x": "2617b9b88224",
    "h": [
     "02cbb702",
@@ -16013,7 +15973,7 @@
   }
  ],
  "approved": [],
- "next_run_ts": 1796605695.8602092,
+ "next_run_ts": 1796605837.7918565,
  "review_off": false,
  "pending": {
   "1dfe4d39": {
@@ -16275,16 +16235,8 @@
   "rev_ask": 1,
   "fwd": 2
  },
- "arrivals": [
-  [
-   1796602025,
-   1,
-   {
-    "45bad7855f": 1
-   }
-  ]
- ],
- "last_scan_ts": 1796602025,
+ "arrivals": [],
+ "last_scan_ts": 1796605701,
  "hv_ts": 1796598656,
  "hv": {
   "7": [
@@ -17039,55 +16991,7 @@
  "active": "p1",
  "dest_n": 4,
  "dests": [],
- "carry": [
-  {
-   "text": "\u0648\u0644\u06cc \u0645\u064f\u0631\u062f\u06cc \u062f\u06cc\u06af\u0647 \u0628\u0631\u0627\u0645\u060c\u0631\u0648\u062d\u062a \u0634\u0627\u062f.\n\n@Wimapro",
-   "media": [],
-   "t": 1796598107,
-   "link": "t.me/WryVur/127068",
-   "key": "45bad7855f",
-   "ps": {}
-  },
-  {
-   "text": "\u06cc\u0647 \u0628\u0646\u062f\u0647 \u062e\u062f\u0627\u06cc\u06cc \u0627\u0632\u0645 \u067e\u0631\u0633\u06cc\u062f: \u062f\u0627\u0631\u06a9 \u0647\u06cc\u0648\u0645\u0631 \u0686\u06cc\u0647\u061f\n\u06af\u0641\u062a\u0645: \u06cc\u0639\u0646\u06cc \u0637\u0646\u0632 \u0633\u06cc\u0627\u0647\n\u06af\u0641\u062a: \u06cc\u0639\u0646\u06cc \u0686\u06cc\u061f\n\u06af\u0641\u062a\u0645: \u0627\u0648\u0646 \u067e\u0633\u0631\u0647 \u0631\u0648 \u0645\u06cc\u0628\u06cc\u0646\u06cc \u0627\u0648\u0646\u062c\u0627 \u06a9\u0647 \u0631\u0648 \u0648\u06cc\u0644\u0686\u0631\u0647\u061f \u0628\u0647\u0634 \u0628\u06af\u0648 \u0628\u06cc\u0627 \u0628\u0631\u06cc\u0645 \u0641\u0648\u062a\u0628\u0627\u0644.\n\u06af\u0641\u062a: \u062f\u0647\u0646 \u0633\u0631\u0648\u06cc\u0633 \u0645\u0646 \u0646\u0627\u0628\u06cc\u0646\u0627\u0645!\n\u06af\u0641\u062a\u0645: \u062f\u0642\u06cc\u0642\u0627\n\n@Wimapro",
-   "media": [],
-   "t": 1796598107,
-   "link": "t.me/CottageOrg/84070",
-   "key": "8514b98767",
-   "ps": {}
-  },
-  {
-   "text": "\u0627\u0645\u0631\u0648\u0632 \u06f1\u06f6 \u0622\u0630\u0631\u060c \u0631\u0648\u0632 \u062f\u0627\u0646\u0634\u062c\u0648\u0626\u0647.\n\n\u062f\u0627\u0646\u0634\u062c\u0648 \u0631\u0648\u0632 \u0646\u0645\u06cc\u200c\u062e\u0648\u0627\u062f\u060c \u0627\u0645\u062a\u062d\u0627\u0646\u0627\u062a \u0645\u062c\u0627\u0632\u06cc \u0645\u06cc\u062e\u0648\u0627\u062f.\n\n@Wimapro",
-   "media": [
-    [
-     "photo",
-     "https://cdn4.telesco.pe/file/YivLad5LTe0MWFEOjelRxQAL-wSTX-A1mWTaJLszcumtNy3la9deLQi48hdisakb8tknMicuUBI3ATl41fcVj9qDkbX6Dct6bWMZdA9nKnWI7AJp0PI6-lnifWfM42g95Qzlow8cxcuL2Nsgq9M0RoECw_quVUifVVzv_rVd7oIzAoDHbVW7SwelPPbRIByXaEJHaGlMZ6ygdgAuAlLhLq58luvvf5drNl6_yVhZEzLtGB8mjgOTYvMx35XyFpd1FZVUjk8wyzLWyoOnQhKvaUR0hdG3jYDV65H-Vvac4U6Ko7_fhmO-qNQchrfClYEAojxQ57CV0VyiLWxuF208gg.jpg"
-    ]
-   ],
-   "t": 1796598107,
-   "link": "t.me/stopirani/2601",
-   "key": "7aa4235d7c",
-   "ps": {
-    "https://cdn4.telesco.pe/file/YivLad5LTe0MWFEOjelRxQAL-wSTX-A1mWTaJLszcumtNy3la9deLQi48hdisakb8tknMicuUBI3ATl41fcVj9qDkbX6Dct6bWMZdA9nKnWI7AJp0PI6-lnifWfM42g95Qzlow8cxcuL2Nsgq9M0RoECw_quVUifVVzv_rVd7oIzAoDHbVW7SwelPPbRIByXaEJHaGlMZ6ygdgAuAlLhLq58luvvf5drNl6_yVhZEzLtGB8mjgOTYvMx35XyFpd1FZVUjk8wyzLWyoOnQhKvaUR0hdG3jYDV65H-Vvac4U6Ko7_fhmO-qNQchrfClYEAojxQ57CV0VyiLWxuF208gg.jpg": [
-     "stopirani",
-     2601
-    ]
-   }
-  },
-  {
-   "text": "\u06a9\u0627\u0631\u0628\u0631\u062f\u06cc \u062a\u0631\u06cc\u0646 \u067e\u0633\u062a\u06cc \u0628\u0648\u062f \u06a9\u0647 \u062f\u06cc\u062f\u0645\ud83d\udc4c\ud83c\udffb\n\u0628\u0641\u0631\u0633\u062a\u06cc\u0646 \u0628\u0631\u0627\u06cc \u0639\u0632\u06cc\u0632\u0627\u0646\u062a\u0648\u0646!\n\n@Wimapro",
-   "media": [
-    [
-     "video",
-     "https://cdn4.telesco.pe/file/76f820de76.mp4?token=MOW-sAyESJ7mptVlfR72E8qmzzFIkjkTM_8POO0J7Nvl5ZEueHockQ71PzIIAQ-4rMAXmjKo2xYaPLwDdn1K9IDwkJFhU5V8nOToHPiT7fM0Z_tYWHJjsStVfrfWCvDnB_piwLjM-hk73YaIU1PbT9taciiYo2ZNPyoVtN-CHuJCGbXkpdOA2QL-w0eCI62QWEqXxZ3c42oByTPa_bFYfgTchoaSxfhm5hSa44Betchc75L3c4M7KxiFSQS5JAUUtvoOdjrIO_-oB2lSN9d1yM75MQiaOocHoMwYU2k5pfLTAtZS_ovC2YOuyom4w7jiHqOvSSSuAtNRyIpwSC89rg"
-    ]
-   ],
-   "t": 1796598107,
-   "link": "t.me/MiowPhone/19395",
-   "key": "ef680edcd0",
-   "ps": {}
-  }
- ],
+ "carry": [],
  "sugg": {
   "unnurmal": {
    "t": 1794984893,
