@@ -76,7 +76,7 @@
    "last_id": 25788
   }
  },
- "update_offset": 774952399,
+ "update_offset": 774952400,
  "owner_id": 138180578,
  "fp": [
   {
@@ -16554,78 +16554,56 @@
    "m": [],
    "t": 1796726560,
    "src": "https://t.me/TweetyChannel/475759"
-  }
- ],
- "approved": [
+  },
   {
-   "text": "\u062a\u0648\u06cc \u0642\u0645 \u06cc\u0647 \u0631\u0633\u062a\u0648\u0631\u0627\u0646 \u0628\u0627 \u062a\u0645 \u0647\u0631\u06cc\u200c \u067e\u0627\u062a\u0631 \u0633\u0627\u062e\u062a\u0646\u060c \u0628\u0639\u062f \u06a9\u062a\u0627\u0628\u0627\u06cc \u0648\u06cc\u062a\u0631\u06cc\u0646\u0634 \u0627\u0644\u0645\u06cc\u0632\u0627\u0646 \u0648 \u0645\u0641\u0627\u062a\u06cc\u062d \u0627\u0644\u062c\u0646\u0627\u0646\u0647 :)))\n\n@Wimapro",
-   "media": [
-    [
-     "photo",
-     "tgfile:AgACAgEAAxkBAAIIIWsX4vs0igY84xIFAAFw4_gqTK7cHAACZxNrGwLDwUShrWZf-V8S-gEAAwIAA3cAAz0E"
-    ],
-    [
-     "photo",
-     "tgfile:AgACAgEAAxkBAAIIImsX4vu3tKIgFcp3kmjiVZf3-3zIAAJoE2sbAsPBRKVytJl7nEbyAQADAgADdwADPQQ"
-    ],
-    [
-     "photo",
-     "tgfile:AgACAgEAAxkBAAIII2sX4vth4YxTSSI4J0nkEMnBh4tdAAJpE2sbAsPBREf6lpl_eIviAQADAgADdwADPQQ"
-    ],
-    [
-     "photo",
-     "tgfile:AgACAgEAAxkBAAIIJGsX4vuj4h0Rgl7aD8q0QaYs_m73AAJqE2sbAsPBRKKYZCmdDRnHAQADAgADdwADPQQ"
-    ]
+   "x": "9209c08eb6f2",
+   "h": [
+    "22a72491",
+    "263d6c1f",
+    "29375fce",
+    "3382be4b",
+    "54a72737",
+    "7459cbc9",
+    "7f6d88f1",
+    "87f2d9fd",
+    "8cba5432",
+    "aa807d18",
+    "b1b55ba7",
+    "b1ef9762",
+    "bda9af7c",
+    "d82d5c01"
    ],
-   "t": 1796727549,
-   "fwd": true,
+   "w": [
+    "0e0fa3c7",
+    "35c1acfb",
+    "5c0a2653",
+    "715e1865",
+    "a58d7f3b",
+    "b85aa8df",
+    "bd1e5be1",
+    "cab7cab1",
+    "d65e7fb1",
+    "e1810deb",
+    "ebd8f5b7"
+   ],
+   "m": [
+    "57bdd92d91d4",
+    "6991ea86c793",
+    "7f91d49b900a"
+   ],
+   "p": [
+    "206bc694781c0e72",
+    "256359591d22f0f0",
+    "ef68ccc6d6c6fa97"
+   ],
+   "man": true,
+   "t": 1796727595,
    "pid": "b885ef4d",
-   "fp": {
-    "x": "9209c08eb6f2",
-    "h": [
-     "22a72491",
-     "263d6c1f",
-     "29375fce",
-     "3382be4b",
-     "54a72737",
-     "7459cbc9",
-     "7f6d88f1",
-     "87f2d9fd",
-     "8cba5432",
-     "aa807d18",
-     "b1b55ba7",
-     "b1ef9762",
-     "bda9af7c",
-     "d82d5c01"
-    ],
-    "w": [
-     "0e0fa3c7",
-     "35c1acfb",
-     "5c0a2653",
-     "715e1865",
-     "a58d7f3b",
-     "b85aa8df",
-     "bd1e5be1",
-     "cab7cab1",
-     "d65e7fb1",
-     "e1810deb",
-     "ebd8f5b7"
-    ],
-    "m": [
-     "57bdd92d91d4",
-     "6991ea86c793",
-     "7f91d49b900a"
-    ],
-    "p": [
-     "206bc694781c0e72",
-     "256359591d22f0f0",
-     "ef68ccc6d6c6fa97"
-    ],
-    "man": true
-   },
-   "mid": 2081
+   "me": true,
+   "src": ""
   }
  ],
+ "approved": [],
  "next_run_ts": 1796728861.626283,
  "review_off": false,
  "pending": {
@@ -16977,12 +16955,13 @@
   1796722146,
   1796724208,
   1796726501,
-  1796726560
+  1796726560,
+  1796727595
  ],
  "hb_day": "2026-11-15",
  "stats": {
   "day": "2026-12-08",
-  "posted": 29,
+  "posted": 30,
   "found": 320,
   "seen": 111,
   "skip": {
@@ -17022,16 +17001,16 @@
    "11": 4,
    "12": 3,
    "13": 1,
-   "14": 2
+   "14": 3
   },
   "rounds": 15,
   "rev_exp": 2,
   "carried": 1,
-  "hd_web": 2,
+  "hd_web": 6,
   "hd_why": {
-   "no_map": 2
+   "no_map": 6
   },
-  "fwd": 3
+  "fwd": 4
  },
  "arrivals": [
   [
@@ -17701,6 +17680,27 @@
     ]
    ],
    "t": 1796726501
+  },
+  "b885ef4d": {
+   "ids": [
+    [
+     "@Wimapro",
+     6042
+    ],
+    [
+     "@Wimapro",
+     6043
+    ],
+    [
+     "@Wimapro",
+     6044
+    ],
+    [
+     "@Wimapro",
+     6045
+    ]
+   ],
+   "t": 1796727595
   }
  },
  "src_del": [
@@ -18209,7 +18209,7 @@
    "st": "no"
   }
  },
- "last_kind": "text",
+ "last_kind": "media",
  "sugg_ts": 1796715018,
  "origins": {
   "5459": {
@@ -20901,6 +20901,26 @@
    "l": "https://t.me/TweetyChannel/475759",
    "t": 1796726560,
    "me": false
+  },
+  "6042": {
+   "l": "",
+   "t": 1796727605,
+   "me": true
+  },
+  "6043": {
+   "l": "",
+   "t": 1796727605,
+   "me": true
+  },
+  "6044": {
+   "l": "",
+   "t": 1796727605,
+   "me": true
+  },
+  "6045": {
+   "l": "",
+   "t": 1796727605,
+   "me": true
   }
  },
  "ban_words": [
