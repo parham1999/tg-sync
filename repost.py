@@ -1878,6 +1878,8 @@ def sources_view(cfg, state):
                      {"text": "🗑", "callback_data": "dl:" + pre + s}])
     lines.append("\n➕ منبع جدید: لینک یا آیدی‌اش را همین‌جا بفرستید.")
     lines.append("🔇 بی‌صدا/باز کردن • 📎 آی‌دیِ دوم • 🗑 حذف")
+    if cfg["sources"]:
+        rows.append([{"text": "🔗 لینک مستقیم همه‌ی منبع‌ها", "callback_data": "sl:" + pre + "x"}])
     return "\n".join(lines), {"inline_keyboard": rows}
 
 
@@ -1936,6 +1938,19 @@ def del_source(cfg, state, raw):
 def source_button(cfg, net, state, cb):
     """Inline buttons under the sources list: mute / unmute (mt:) and delete (dl:)."""
     act, _, name = (cb.get("data") or "").partition(":")
+    if act == "sl":
+        links = "\n".join("%d) https://t.me/%s" % (i, x) for i, x in enumerate(cfg["sources"], 1))
+        m = cb.get("message") or {}
+        try:
+            net.api("sendMessage", {"chat_id": m["chat"]["id"], "text": "🔗 لینک مستقیم منبع‌ها (%d):\n\n%s" % (len(cfg["sources"]), links or "منبعی نیست"),
+                                    "disable_web_page_preview": True})
+        except (ApiError, NetError, KeyError):
+            pass
+        try:
+            net.api("answerCallbackQuery", {"callback_query_id": cb["id"]})
+        except (ApiError, NetError):
+            pass
+        return
     if act in ("ps", "ad", "ar", "ax", "sv"):
         return alias_button(cfg, net, state, cb, act, name)
     real = next((s for s in cfg["sources"] if s.lower() == name.lower()), None)
@@ -2821,7 +2836,7 @@ def _handle_update(cfg, net, state, u):
                 fake = {"message": {"message_id": m0.get("message_id"), "chat": m0["chat"], "from": cb["from"], "text": cmd}}
                 handle_update(cfg, net, state, fake)
             return
-        if act in ("mt", "dl", "ps", "ad", "ar", "ax", "sv"):
+        if act in ("mt", "dl", "ps", "ad", "ar", "ax", "sv", "sl"):
             source_button(cfg, net, state, cb)
             return
         if act in ("fw", "rm", "fn", "fq"):
@@ -3265,7 +3280,7 @@ def handle_update(cfg, net, state, u):
             return
         ps = profiles(cfg0, root)
         target = None
-        if act in ("mt", "dl", "ps", "ad", "ar", "ax", "sv") and "|" in pid:
+        if act in ("mt", "dl", "ps", "ad", "ar", "ax", "sv", "sl") and "|" in pid:
             want, _, name = pid.partition("|")
             target = next((p for p in ps if p[0] == want), None)
             cb = dict(cb, data="%s:%s" % (act, name))
