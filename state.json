@@ -76,24 +76,9 @@
    "last_id": 25850
   }
  },
- "update_offset": 774952442,
+ "update_offset": 774952443,
  "owner_id": 138180578,
  "fp": [
-  {
-   "x": "aa2db6c12bd4",
-   "m": [
-    "7b837d756395",
-    "01d370d4552e",
-    "a2b257491a2a"
-   ],
-   "p": [
-    "090c0c4c0c0c3464",
-    "033fa4cfce365937",
-    "78297c30386969f1"
-   ],
-   "t": 1796323002,
-   "src": "https://t.me/SporteHub/15210"
-  },
   {
    "x": "752d50e43643",
    "h": [
@@ -16378,7 +16363,27 @@
    "src": "https://t.me/iShiyaf/25850"
   }
  ],
- "approved": [],
+ "approved": [
+  {
+   "text": "@Wimapro",
+   "media": [
+    [
+     "video",
+     "tgfile:BAACAgQAAxkBAAIImWsaJo61LVWwGUu5wp5jWz8iOvPqAAI0DQACmRnVUE8fkaArZ8ciPQQ"
+    ]
+   ],
+   "t": 1796875918,
+   "fwd": true,
+   "pid": "e4e0291f",
+   "fp": {
+    "m": [
+     "3f5db842ecbb"
+    ],
+    "man": true
+   },
+   "mid": 2201
+  }
+ ],
  "next_run_ts": 1796877788.8354735,
  "review_off": false,
  "pending": {
