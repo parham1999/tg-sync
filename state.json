@@ -15727,7 +15727,7 @@
   }
  ],
  "approved": [],
- "next_run_ts": 1797042489.7858498,
+ "next_run_ts": 1797046227.8013678,
  "review_off": false,
  "pending": {
   "c0eb5604": {
@@ -16036,7 +16036,7 @@
    }
   ]
  ],
- "last_scan_ts": 1797042349,
+ "last_scan_ts": 1797042490,
  "hv_ts": 1797034692,
  "hv": {
   "7": [
@@ -16817,35 +16817,19 @@
   "mooz_tweet"
  ],
  "last_round": {
-  "found": 2,
-  "considered": 1,
+  "t": 1797042511,
+  "found": 0,
+  "considered": 0,
   "posted": 0,
   "over": 0,
   "appr": 0,
-  "rej": {
-   "\u0631\u06cc\u067e\u0644\u0627\u06cc": 1
-  },
-  "src": {
-   "8514b98767": [
-    2,
-    0
-   ]
-  },
+  "rej": {},
+  "src": {},
   "crisis": false,
   "mode": "\u062e\u0648\u062f\u06a9\u0627\u0631 (\u0631\u0648\u0632 \u0639\u0627\u062f\u06cc\u060c \u0633\u0627\u0639\u062a 5: 0 \u062a\u0627 1 \u067e\u0633\u062a \u062f\u0631 \u0633\u0627\u0639\u062a)",
-  "target": 1,
-  "why": [
-   [
-    "8514b98767",
-    84252,
-    "\u0631\u06cc\u067e\u0644\u0627\u06cc \u0628\u0647 \u067e\u0633\u062a \u062f\u06cc\u06af\u0631\u06cc \u0627\u0633\u062a"
-   ]
-  ],
-  "ign": {
-   "8514b98767": 1
-  },
-  "short": 1,
-  "t": 1797042229
+  "target": 0,
+  "why": [],
+  "ign": {}
  },
  "last_manual": {
   "found": 0,
