@@ -25,7 +25,7 @@
    "last_id": 18321
   },
   "a198fa18c9": {
-   "last_id": 21444
+   "last_id": 21445
   },
   "3ea375f9c9": {
    "last_id": 18348
@@ -15724,10 +15724,23 @@
    "m": [],
    "t": 1797029841,
    "src": "https://t.me/stopirani/2707"
+  },
+  {
+   "m": [
+    "e80c146be79d"
+   ],
+   "v": [
+    [
+     "c6cb88888183e362",
+     9
+    ]
+   ],
+   "t": 1797046537,
+   "src": "https://t.me/dodollism/21445"
   }
  ],
  "approved": [],
- "next_run_ts": 1797046511.1498604,
+ "next_run_ts": 1797048466.5076885,
  "review_off": false,
  "pending": {
   "c0eb5604": {
@@ -15995,14 +16008,15 @@
   1797024079,
   1797024111,
   1797026162,
-  1797029841
+  1797029841,
+  1797046537
  ],
  "hb_day": "2026-11-15",
  "stats": {
   "day": "2026-12-12",
-  "posted": 6,
-  "found": 102,
-  "seen": 43,
+  "posted": 7,
+  "found": 103,
+  "seen": 44,
   "skip": {
    "\u062a\u0628\u0644\u06cc\u063a": 11,
    "\u0641\u0648\u0631\u0648\u0627\u0631\u062f": 3,
@@ -16016,19 +16030,29 @@
    "d07f631318": 1,
    "abf49d10f1": 1,
    "936d0038e3": 1,
-   "7aa4235d7c": 1
+   "7aa4235d7c": 1,
+   "a198fa18c9": 1
   },
   "by_hour": {
    "0": 4,
    "1": 1,
-   "2": 1
+   "2": 1,
+   "7": 1
   },
-  "rounds": 4,
+  "rounds": 5,
   "rev_exp": 1,
   "carried": 1
  },
- "arrivals": [],
- "last_scan_ts": 1797046370,
+ "arrivals": [
+  [
+   1797046511,
+   1,
+   {
+    "a198fa18c9": 1
+   }
+  ]
+ ],
+ "last_scan_ts": 1797046511,
  "hv_ts": 1797045495,
  "hv": {
   "7": [
@@ -16809,19 +16833,31 @@
   "mooz_tweet"
  ],
  "last_round": {
-  "t": 1797042511,
-  "found": 0,
-  "considered": 0,
-  "posted": 0,
+  "found": 1,
+  "considered": 1,
+  "posted": 1,
   "over": 0,
   "appr": 0,
   "rej": {},
-  "src": {},
+  "src": {
+   "a198fa18c9": [
+    1,
+    1
+   ]
+  },
   "crisis": false,
-  "mode": "\u062e\u0648\u062f\u06a9\u0627\u0631 (\u0631\u0648\u0632 \u0639\u0627\u062f\u06cc\u060c \u0633\u0627\u0639\u062a 5: 0 \u062a\u0627 1 \u067e\u0633\u062a \u062f\u0631 \u0633\u0627\u0639\u062a)",
-  "target": 0,
+  "mode": "\u062e\u0648\u062f\u06a9\u0627\u0631 (\u0631\u0648\u0632 \u0639\u0627\u062f\u06cc\u060c \u0633\u0627\u0639\u062a 7: 3 \u062a\u0627 4 \u067e\u0633\u062a \u062f\u0631 \u0633\u0627\u0639\u062a)",
+  "target": 3,
   "why": [],
-  "ign": {}
+  "ign": {},
+  "short": 2,
+  "sent": [
+   [
+    "t.me/dodollism/21445",
+    ""
+   ]
+  ],
+  "t": 1797046537
  },
  "last_manual": {
   "found": 0,
@@ -17085,14 +17121,9 @@
    "st": "no"
   }
  },
- "last_kind": "text",
+ "last_kind": "media",
  "sugg_ts": 1796974223,
  "origins": {
-  "5788": {
-   "l": "https://t.me/stopirani/2568",
-   "t": 1796428687,
-   "me": false
-  },
   "5789": {
    "l": "https://t.me/dodollism/21261",
    "t": 1796445553,
@@ -19891,6 +19922,11 @@
   "6388": {
    "l": "https://t.me/stopirani/2707",
    "t": 1797029841,
+   "me": false
+  },
+  "6389": {
+   "l": "https://t.me/dodollism/21445",
+   "t": 1797046537,
    "me": false
   }
  },
