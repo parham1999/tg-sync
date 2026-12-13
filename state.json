@@ -15864,17 +15864,6 @@
  "next_run_ts": 1797144778.1208248,
  "review_off": false,
  "pending": {
-  "9c7ef28c": {
-   "text": "|\uffe3\uffe3\uffe3\uffe3\uffe3\uffe3\uffe3\uffe3\uffe3\uffe3\uffe3|\n|\uff3f\uff3f\uff3f\uff3f\uff3f\uff3f\uff3f\uff3f\uff3f\uff3f\uff3f|\n\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 \\ (\u2022_\u2022) /\n\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 \\\u00a0\u00a0\u00a0\u00a0\u00a0 /\n\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 ---\n\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0 |\u00a0\u00a0 |\n\n@Wimapro",
-   "media": [],
-   "t": 1797057273,
-   "link": "https://t.me/TweetyChannel/478871",
-   "asrc": "TweetyChannel",
-   "aname": "jan21s",
-   "mid": 2274,
-   "chat": 138180578,
-   "ask": "\u261d\ufe0f \u0627\u06cc\u0646 \u067e\u0633\u062a \u0645\u0634\u06a9\u0648\u06a9 \u0628\u0647 \u062a\u0628\u0644\u06cc\u063a \u0628\u0648\u062f (\u0628\u0647 \u06a9\u0627\u0646\u0627\u0644 \u06cc\u0627 \u0631\u0628\u0627\u062a \u062f\u06cc\u06af\u0631\u06cc \u0627\u0634\u0627\u0631\u0647 \u0645\u06cc\u200c\u06a9\u0646\u062f: @jan21s) \u0627\u0632 \u06a9\u0627\u0646\u0627\u0644 TweetyChannel.\n\u0627\u0631\u0633\u0627\u0644 \u0634\u0648\u062f\u061f\n(\u0627\u06af\u0631 \u062a\u0627 \u06f2\u06f4 \u0633\u0627\u0639\u062a \u062c\u0648\u0627\u0628 \u0646\u062f\u0647\u06cc\u062f\u060c \u062e\u0648\u062f\u06a9\u0627\u0631 \u0631\u062f \u0645\u06cc\u200c\u0634\u0648\u062f.)\n\n\ud83d\udd17 \u06a9\u0627\u0646\u0627\u0644 \u0645\u0628\u062f\u0623: https://t.me/TweetyChannel\n\ud83d\udd17 \u0644\u06cc\u0646\u06a9/\u0622\u06cc\u200c\u062f\u06cc\u0650 \u062f\u0627\u062e\u0644 \u067e\u0633\u062a: https://t.me/jan21s\n\n\u0627\u06af\u0631 @jan21s \u0622\u06cc\u200c\u062f\u06cc\u0650 \u062f\u0648\u0645\u0650 \u062e\u0648\u062f\u0650 \u0647\u0645\u06cc\u0646 \u06a9\u0627\u0646\u0627\u0644 \u0627\u0633\u062a (\u0646\u0647 \u062a\u0628\u0644\u06cc\u063a)\u060c \u062f\u06a9\u0645\u0647\u200c\u06cc \ud83d\udcce \u0631\u0627 \u0628\u0632\u0646\u06cc\u062f."
-  },
   "97f0f9d9": {
    "text": "@Wimapro",
    "media": [],
@@ -16200,7 +16189,8 @@
   "rounds": 7,
   "hd_ok": 5,
   "carried": 1,
-  "fwd": 1
+  "fwd": 1,
+  "rev_exp": 1
  },
  "arrivals": [
   [
@@ -16227,7 +16217,7 @@
   ]
  ],
  "last_scan_ts": 1797142532,
- "hv_ts": 1797132049,
+ "hv_ts": 1797142862,
  "hv": {
   "7": [
    1560,
@@ -16250,8 +16240,8 @@
    40
   ],
   "2": [
-   5198,
-   17
+   5478,
+   18
   ],
   "3": [
    1756,
@@ -16303,7 +16293,6 @@
   ]
  },
  "hv_seen": [
-  4918,
   4920,
   4921,
   4922,
@@ -16602,7 +16591,8 @@
   6459,
   6460,
   6461,
-  6467
+  6467,
+  6470
  ],
  "crisis_mode": "off",
  "crisis_auto": 0,
