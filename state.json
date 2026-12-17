@@ -1,7 +1,7 @@
 {
  "channels": {
   "ee6c8e519c": {
-   "last_id": 9687
+   "last_id": 9688
   },
   "1c1cb821b4": {
    "last_id": 15669
@@ -25,7 +25,7 @@
    "last_id": 18525
   },
   "a198fa18c9": {
-   "last_id": 21566
+   "last_id": 21572
   },
   "3ea375f9c9": {
    "last_id": 18426
@@ -67,7 +67,7 @@
    "last_id": 4133
   },
   "abf49d10f1": {
-   "last_id": 482853
+   "last_id": 482877
   },
   "0a859d0ff9": {
    "last_id": 70669
@@ -82,29 +82,6 @@
  "update_offset": 774952508,
  "owner_id": 138180578,
  "fp": [
-  {
-   "x": "cecb565688a9",
-   "h": [
-    "140e0e13",
-    "352e26e9",
-    "3f904588",
-    "5188a740",
-    "93e56810",
-    "abeda9c5",
-    "bc0e76a8"
-   ],
-   "m": [
-    "432bfddffcbe"
-   ],
-   "v": [
-    [
-     "bc3c2e3e1e38233a",
-     67
-    ]
-   ],
-   "t": 1796925646,
-   "src": "https://t.me/Khartox/9525"
-  },
   {
    "x": "990f1c065afe",
    "h": [
@@ -16150,10 +16127,33 @@
    ],
    "t": 1797481200,
    "src": "https://t.me/iShiyaf/26178"
+  },
+  {
+   "x": "53bf74961b48",
+   "h": [
+    "61cd2d32",
+    "80a83e9d",
+    "8bdab440",
+    "a7cb2403",
+    "ada65ec3",
+    "c56217c9",
+    "ce2b213a"
+   ],
+   "m": [
+    "0763c94b9fd4"
+   ],
+   "v": [
+    [
+     "893c363a29b19090",
+     7
+    ]
+   ],
+   "t": 1797483606,
+   "src": "https://t.me/TweetyChannel/482877"
   }
  ],
  "approved": [],
- "next_run_ts": 1797483560.9299881,
+ "next_run_ts": 1797485751.5787785,
  "review_off": false,
  "pending": {
   "e38522aa": {
@@ -16203,8 +16203,6 @@
   }
  },
  "posted_log": [
-  1797223497,
-  1797223540,
   1797226156,
   1797228580,
   1797228631,
@@ -16383,25 +16381,26 @@
   1797461732,
   1797478856,
   1797478894,
-  1797481200
+  1797481200,
+  1797483606
  ],
  "hb_day": "2026-11-15",
  "stats": {
   "day": "2026-12-17",
-  "posted": 9,
-  "found": 130,
-  "seen": 40,
+  "posted": 10,
+  "found": 139,
+  "seen": 43,
   "skip": {
    "\u062a\u0628\u0644\u06cc\u063a": 13,
    "\u0641\u0648\u0631\u0648\u0627\u0631\u062f": 7,
-   "\u062a\u06a9\u0631\u0627\u0631\u06cc": 1,
+   "\u062a\u06a9\u0631\u0627\u0631\u06cc": 2,
    "\u06a9\u0627\u0646\u0627\u0644 \u06cc\u0627 \u0631\u0628\u0627\u062a \u062f\u06cc\u06af\u0631": 1,
    "\u0631\u06cc\u067e\u0644\u0627\u06cc": 2
   },
   "hd_ok": 16,
   "by_src": {
    "1c1cb821b4": 1,
-   "abf49d10f1": 1,
+   "abf49d10f1": 2,
    "1b77124c19": 1,
    "a198fa18c9": 2,
    "b2a6a8ff4b": 1,
@@ -16412,30 +16411,32 @@
   "by_hour": {
    "0": 5,
    "2": 1,
-   "7": 3
+   "7": 3,
+   "8": 1
   },
-  "rounds": 5,
+  "rounds": 6,
   "rev_exp": 2,
   "rev_ask": 1
  },
  "arrivals": [
-  [
-   1797478818,
-   2,
-   {
-    "a198fa18c9": 1,
-    "7c7389c1dc": 1
-   }
-  ],
   [
    1797481168,
    1,
    {
     "936d0038e3": 1
    }
+  ],
+  [
+   1797483571,
+   8,
+   {
+    "ee6c8e519c": 1,
+    "abf49d10f1": 6,
+    "a198fa18c9": 1
+   }
   ]
  ],
- "last_scan_ts": 1797481168,
+ "last_scan_ts": 1797483571,
  "hv_ts": 1797479651,
  "hv": {
   "7": [
@@ -17122,31 +17123,54 @@
   "mooz_tweet"
  ],
  "last_round": {
-  "found": 1,
-  "considered": 1,
+  "found": 9,
+  "considered": 3,
   "posted": 1,
-  "over": 0,
+  "over": 1,
   "appr": 0,
-  "rej": {},
+  "rej": {
+   "\u062a\u06a9\u0631\u0627\u0631\u06cc": 1
+  },
   "src": {
-   "936d0038e3": [
+   "ee6c8e519c": [
     1,
+    0
+   ],
+   "abf49d10f1": [
+    7,
     1
+   ],
+   "a198fa18c9": [
+    1,
+    0
    ]
   },
   "crisis": false,
-  "mode": "\u062e\u0648\u062f\u06a9\u0627\u0631 (\u0631\u0648\u0632 \u0639\u0627\u062f\u06cc\u060c \u0633\u0627\u0639\u062a 7: 3 \u062a\u0627 4 \u067e\u0633\u062a \u062f\u0631 \u0633\u0627\u0639\u062a)",
-  "target": 2,
-  "why": [],
-  "ign": {},
-  "short": 1,
+  "mode": "\u062e\u0648\u062f\u06a9\u0627\u0631 (\u0631\u0648\u0632 \u0639\u0627\u062f\u06cc\u060c \u0633\u0627\u0639\u062a 8: 3 \u062a\u0627 4 \u067e\u0633\u062a \u062f\u0631 \u0633\u0627\u0639\u062a)",
+  "target": 1,
+  "why": [
+   [
+    "ee6c8e519c",
+    9688,
+    "\u062a\u06a9\u0631\u0627\u0631\u06cc: \u0647\u0645\u0627\u0646 \u0639\u06a9\u0633 \u06cc\u0627 \u0648\u06cc\u062f\u06cc\u0648 \u0627\u0633\u062a\u061b \u0645\u0634\u0627\u0628\u0647\u0634 3 \u0631\u0648\u0632 \u067e\u06cc\u0634 \u062f\u0631 \u06a9\u0627\u0646\u0627\u0644 \u06af\u0630\u0627\u0634\u062a\u0647 \u0634\u062f\u0647 \u0628\u0648\u062f"
+   ],
+   [
+    "a198fa18c9",
+    21572,
+    "\u062c\u0627 \u0646\u0634\u062f: \u0633\u0642\u0641 1 \u067e\u0633\u062a \u062f\u0631 \u0627\u06cc\u0646 \u062f\u0648\u0631 \u067e\u0631 \u0634\u062f\u0647 \u0628\u0648\u062f"
+   ]
+  ],
+  "ign": {
+   "abf49d10f1": 6
+  },
+  "carry": 1,
   "sent": [
    [
-    "t.me/iShiyaf/26178",
+    "t.me/TweetyChannel/482877",
     ""
    ]
   ],
-  "t": 1797481200
+  "t": 1797483606
  },
  "last_manual": {
   "found": 0,
@@ -17183,7 +17207,21 @@
  "active": "p1",
  "dest_n": 4,
  "dests": [],
- "carry": [],
+ "carry": [
+  {
+   "text": "\u0644\u0637\u0641\u0627\u064b \u0627\u0633\u0628\u0627\u0628 \u0628\u0627\u0632\u06cc \u0647\u0627\u062a\u0648\u0646 \u0631\u0648 \u062f\u0631 \u062f\u0633\u062a\u0631\u0633 \u0648\u0627\u0644\u062f\u06cc\u0646 \u0646\u0632\u0627\u0631\u06cc\u062f\n\n\u0627\u06cc\u0646 \u062f\u062e\u062a\u0631 \u062f\u0631 \u06cc\u062e\u0686\u0627\u0644 \u0631\u0648 \u0628\u0627\u0632 \u06a9\u0631\u062f\u0647 \u062f\u06cc\u062f\u0647 \u0645\u0627\u062f\u0631\u0634 \u0628\u0627\u062a \u067e\u0644\u0627\u06af\u0634\u0648 \u0628\u0631\u062f\u0627\u0634\u062a\u0647 \u06af\u0630\u0627\u0634\u062a\u0647 \u0631\u0648 \u0633\u0631 \u0628\u0637\u0631\u06cc \u0622\u0628\u0644\u06cc\u0645\u0648\n\n@Wimapro",
+   "media": [
+    [
+     "video",
+     "https://cdn4.telesco.pe/file/2d5f9004ef.mp4?token=VXltN8zw9g-LLZmvyg7MDHGBU0Tw4JUnjwKWQ2J5bUTvFKxGUVevBd4B-dxZz6SVIhEsMoXRWICcRtZiOxKGGyGBvBNQ1f_dhGFUcyISgsX-hU27KHZvnuuClDY0hqPGOPcA4xVpWbdpjaA4gHFlUkjtMJKHyIGf3mhlF90USK7vq7YV8Gpri5FvDbdALuG20UxLjlbUyEn8JW0jmgI2aNLwjKwZD75f_3XvvoYE-1iPgk9esHl9_eChTi6ppUZ6vWlOe-pBZVBZlrrVr59YNTwJ3NOG0rLEvvetSBXHq3PnlgbApVidnIm0Eeh1RNG4As98wMRzn7oygUMS1fiq_g"
+    ]
+   ],
+   "t": 1797483571,
+   "link": "t.me/dodollism/21572",
+   "key": "a198fa18c9",
+   "ps": {}
+  }
+ ],
  "sugg": {
   "unnurmal": {
    "t": 1794984893,
@@ -17473,16 +17511,6 @@
  "last_kind": "media",
  "sugg_ts": 1797406208,
  "origins": {
-  "6186": {
-   "l": "https://t.me/Khartox/9505",
-   "t": 1796877853,
-   "me": false
-  },
-  "6187": {
-   "l": "https://t.me/Khartox/9505",
-   "t": 1796877853,
-   "me": false
-  },
   "6188": {
    "l": "https://t.me/Pastwrize/33862",
    "t": 1796880113,
@@ -20246,6 +20274,11 @@
   "6772": {
    "l": "https://t.me/iShiyaf/26178",
    "t": 1797481200,
+   "me": false
+  },
+  "6773": {
+   "l": "https://t.me/TweetyChannel/482877",
+   "t": 1797483606,
    "me": false
   }
  },
