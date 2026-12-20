@@ -110,6 +110,7 @@ DEFAULTS = {
     "proxy": "",                   # e.g. "http://127.0.0.1:10809" (empty = system settings)
     "source_aliases": {},           # {"sourcechannel": ["theirsecondid"]}: a second ID that a source puts under its posts is treated as ITS OWN ID (removed, yours added)
     "suggest_v2": True,             # channel suggestions that keep finding new channels (a growing map of related channels), only new + clean ones
+    "skip_image_labels": True,     # a photo with another channel's @id / t.me link written ON it (watermark): the whole post is not reposted
     "skip_tiny_text": True,        # a text-only post that is just one word / one number / emoji: a mistake of the source, never posted
     "suggest_min_members": 100000, # suggested channels must have at least this many members
     "suggest_min_media": 0.5,      # ... and at least this share of their recent posts must have a photo/video
@@ -875,6 +876,100 @@ def hamming(a, b):
     return bin(int(a, 16) ^ int(b, 16)).count("1")
 
 
+LABEL_RE = re.compile(r"(?:@|(?:t|telegram)\.me/)([A-Za-z][A-Za-z0-9_]{4,31})", re.I)
+OCR_OK = [None]
+
+
+def ocr_available():
+    if OCR_OK[0] is None:
+        import shutil
+        OCR_OK[0] = bool(shutil.which("tesseract"))
+        if not OCR_OK[0]:
+            log.info("tesseract is not installed: the 'label on photo' filter is off")
+    return OCR_OK[0]
+
+
+def ocr_variants(data):
+    """The same photo prepared 4 ways (text on a coloured sticker is read in one of them): plain, red channel, dark-on-light, light-on-dark."""
+    from PIL import Image, ImageFilter, ImageChops
+    im = Image.open(io.BytesIO(data))
+    im.load()
+    im = im.convert("RGB")
+    w, h = im.size
+    k = 2.0 if max(w, h) <= 1400 else 1.3
+    if max(w, h) * k > 2600:
+        k = 2600.0 / max(w, h)
+    im = im.resize((max(1, int(w * k)), max(1, int(h * k))), Image.LANCZOS)
+    gray = im.convert("L")
+    yield gray
+    yield im.split()[0]
+    blur = gray.filter(ImageFilter.GaussianBlur(25))
+    yield ImageChops.subtract(blur, gray).point(lambda v: 0 if v > 12 else 255)
+    yield ImageChops.subtract(gray, blur).point(lambda v: 0 if v > 12 else 255)
+
+
+def ocr_handles(data):
+    """Every @id / t.me/id written inside the picture (lower case, no duplicates)."""
+    import subprocess
+    found = []
+    for v in ocr_variants(data):
+        b = io.BytesIO()
+        v.save(b, "PNG")
+        try:
+            out = subprocess.run(["tesseract", "stdin", "stdout", "-l", "eng", "--psm", "11"], input=b.getvalue(),
+                                 capture_output=True, timeout=40, env=dict(os.environ, OMP_THREAD_LIMIT="1")).stdout.decode("utf-8", "ignore")
+        except Exception:
+            continue
+        for h in LABEL_RE.findall(out):
+            if h.lower() not in found:
+                found.append(h.lower())
+    return found
+
+
+def is_public_channel(cfg, net, state, handle):
+    """True when t.me/s/<handle> is a public channel with posts (an X / Instagram id that is not a Telegram channel is NOT a label)."""
+    cache = state.setdefault("lbl_ch", {})
+    c = cache.get(handle)
+    if c is not None and time.time() - c[1] < 14 * 86400:
+        return bool(c[0])
+    try:
+        ok = bool(parse_page(net.get(cfg["web_base"] + handle)))
+    except NetError:
+        return False                                   # unknown right now: do not decide, do not remember
+    cache[handle] = [1 if ok else 0, int(time.time())]
+    if len(cache) > 800:
+        for k_ in list(cache)[:200]:
+            cache.pop(k_, None)
+    return ok
+
+
+def post_image_label(cfg, net, state, own, p):
+    """The id of ANOTHER Telegram channel written on one of the post's photos (first 4), or None."""
+    if not cfg.get("skip_image_labels", True) or not ocr_available():
+        return None
+    seen = state.setdefault("lbl", {})
+    own = {o.lower().lstrip("@") for o in own if o}
+    for kind, url in [m for m in p["media"] if m[0] == "photo"][:4]:
+        try:
+            data = net.get(url, binary=True, timeout=30)
+            key = hashlib.sha1(data).hexdigest()[:12]
+            if key not in seen:
+                lab = ""
+                for h in ocr_handles(data):
+                    if h not in own and is_public_channel(cfg, net, state, h):
+                        lab = h
+                        break
+                seen[key] = lab
+                if len(seen) > 1500:
+                    for k_ in list(seen)[:300]:
+                        seen.pop(k_, None)
+            if seen[key]:
+                return seen[key]
+        except Exception:
+            log.info("label check failed for one photo (continuing)")
+    return None
+
+
 def media_info(net, media):
     """(exact file hashes, look-alike hashes of the photos) of the first 3 media files."""
     exact, look = [], []
@@ -1554,6 +1649,7 @@ HELP_TEXT = ("📖 راهنما\n"
              "• 📋 منبع‌ها: لیست کانال‌های مبدا؛ اضافه کردن: /add name ، حذف: /del name ، بی‌صدا: /mute name 3\n"
              "• ⚙️ بیشتر: کلمات ممنوع، ساعت‌های پربازدید، بررسی مشکوک‌ها\n"
              "• 🎯 مقصدها: چند کانال مقصد با منبع‌ها و تنظیمات جدا؛ /dest add @channel ، /dest use 2\n"
+             "• 🏷 لیبل کانال روی عکس: اگر روی عکسِ یک پست آی‌دی/لینکِ یک کانال تلگرامی نوشته شده باشد، کل پست ارسال نمی‌شود؛ روشن/خاموش: /imglabel\n"
              "• 🌅 فیلتر پیام تبریک بی‌محتوا (تاریخ + دعا و صبح‌بخیر): قطعی‌ها رد می‌شوند، مرزی‌ها برای تأیید شما می‌آیند؛ روشن/خاموش: /greet\n"
              "• 📎 آی‌دیِ دومِ یک منبع: «📋 منبع‌ها» ← دکمه‌ی 📎 کنار نام کانال ← «افزودن آی‌دی دوم» (یا در پیامِ مشکوک دکمه‌ی 📎 را بزنید). نوشتنی: /alias کانال آیدی_دوم\n"
              "• 🔭 پیشنهاد کانال: هر بار کانال‌های تازه‌تری پیدا می‌کند (مشابه‌ها، مشابهِ مشابه‌ها، فورواردها)؛ فقط کانالِ تازه و بدون تبلیغ\n"
@@ -1737,13 +1833,15 @@ def more_menu(state):
     return {"inline_keyboard": [[{"text": "🎚 سرعت ارسال", "callback_data": "tx:speed"}, {"text": "🚨 بحران", "callback_data": "tx:crisis"}],
                                 [{"text": "🔭 پیشنهاد کانال", "callback_data": "tx:sugg"}, {"text": "🚫 کلمات ممنوع", "callback_data": "tx:ban"}],
                                 [{"text": "⏰ ساعت‌های پربازدید", "callback_data": "tx:hours"}, {"text": "🔍 مرور مشکوک‌ها", "callback_data": "tx:review"}],
-                                [{"text": "🌅 فیلتر پیام تبریک", "callback_data": "tx:greet"}, {"text": "📖 راهنما", "callback_data": "tx:help"}]]}
+                                [{"text": "🌅 فیلتر پیام تبریک", "callback_data": "tx:greet"}, {"text": "🏷 لیبل روی عکس", "callback_data": "tx:imglabel"}],
+                                [{"text": "📖 راهنما", "callback_data": "tx:help"}]]}
 
 
 TX_MAP = {"sp_low": "/speed low", "sp_mid": "/speed mid", "sp_high": "/speed high", "sp_auto": "/speed auto",
           "sp_manual": "/manual", "cr_on": BTN_CR_ON, "cr_off": BTN_CR_OFF, "cr_auto": BTN_CR_AUTO,
           "dest_add": "/dest add", "sugg": "🔭 پیشنهاد کانال", "ban": BTN_BAN, "hours": BTN_HOURS, "review": BTN_REVIEW, "help": "/help"}
 TX_MAP["greet"] = "/greet"
+TX_MAP["imglabel"] = "/imglabel"
 TX_MAP["alias"] = "/alias"
 TX_MAP["speed"] = BTN_SPEED
 TX_MAP["crisis"] = BTN_CRMENU
@@ -1818,6 +1916,8 @@ def apply_overrides(cfg, state):
     cfg["ad_keywords"] = ads
     cfg.setdefault("_base_greet", bool(cfg.get("greeting_filter", True)))
     cfg["greeting_filter"] = cfg["_base_greet"] and not state.get("greet_off")
+    cfg.setdefault("_base_imglabel", bool(cfg.get("skip_image_labels", True)))
+    cfg["skip_image_labels"] = cfg["_base_imglabel"] and not state.get("imglabel_off")
     al = {}
     for k_, v_ in list((cfg.get("source_aliases") or {}).items()) + list((state.get("src_alias") or {}).items()):
         al.setdefault(str(k_).lstrip("@").lower(), set()).update(str(x).lstrip("@").lower() for x in (v_ or []))
@@ -2697,6 +2797,17 @@ def manage_command(cfg, net, state, text):
         return ("✅ ثبت شد: از این به بعد %s در پست‌های «%s» مثل آی‌دیِ خودِ همان کانال حساب می‌شود؛ "
                 "مشکوک نمی‌شود، حذف می‌شود و آی‌دیِ شما جایش می‌آید.\n(فقط برای همین کانال؛ کانال‌های دیگر بدون تغییر.)\n"
                 "لیست: /alias ، حذف: /alias del %s %s") % ("، ".join((x if x.startswith("+") else "@" + x) for x in names), src_, src_, names[0]), None
+    if cmd == "/imglabel":
+        a = arg.strip().lower()
+        if a in ("off", "خاموش") or (a not in ("on", "روشن") and not state.get("imglabel_off")):
+            state["imglabel_off"] = True
+        else:
+            state.pop("imglabel_off", None)
+        apply_overrides(cfg, state)
+        return ("🏷 فیلتر لیبل کانال روی عکس: " + ("🛑 خاموش شد؛ این پست‌ها مثل بقیه ارسال می‌شوند." if state.get("imglabel_off") else "روشن شد.")
+                + ("" if ocr_available() else "\n\n⚠️ ابزار خواندن متن عکس (tesseract) روی سرور نصب نیست؛ تا نصب نشود کاری نمی‌کند.")
+                + "\n\nاگر روی یکی از عکس‌های پست، آی‌دی یا لینکِ یک کانال تلگرامیِ واقعی نوشته شده باشد (مثل @name)، کل آن پست ارسال نمی‌شود. "
+                "آی‌دیِ شبکه‌های دیگر (توییتر، اینستاگرام و…) یا آدرس سایت‌ها حساب نمی‌شود و مشکلی ندارد.\nخاموش: /imglabel off ، روشن: /imglabel on"), None
     if cmd == "/greet":
         a = arg.strip().lower()
         if a in ("off", "خاموش"):
@@ -2761,6 +2872,7 @@ def status_text(cfg, state):
     lines.append("🧐 بررسی پست‌های مشکوک: " + ("روشن" if not state.get("review_off") else "خاموش"))
     lines.append("")
     lines.append("🌅 فیلتر پیام‌های تبریک بی‌محتوا: " + ("🛑 خاموش" if state.get("greet_off") else "روشن"))
+    lines.append("🏷 فیلتر لیبل کانال روی عکس: " + ("🛑 خاموش" if state.get("imglabel_off") else ("روشن" if ocr_available() else "⚠️ روشن ولی tesseract نصب نیست")))
     if state.get("src_alias"):
         lines.append("📎 منبع‌های دارای آیدی دوم: " + "، ".join("%s(%d)" % (k, len(v)) for k, v in sorted(state["src_alias"].items())))
     lines += ["", SEP, ""]
@@ -3835,7 +3947,7 @@ def pick_and_order(items, limit, prev_text=False):
 SKIP_GROUPS = (("ad ", "تبلیغ"), ("link to blocked", "لینک/سایت"), ("contains a link", "لینک/سایت"),
                ("mentions another", "کانال یا ربات دیگر"), ("contains a channel invite", "کانال یا ربات دیگر"),
                ("it is forwarded", "فوروارد"), ("it is a reply", "ریپلای"), ("media type", "رسانه‌ی نامناسب"))
-SKIP_GROUPS = SKIP_GROUPS + (("greeting", "پیام تبریک و صبح‌بخیر"),)
+SKIP_GROUPS = SKIP_GROUPS + (("greeting", "پیام تبریک و صبح‌بخیر"), ("tiny text", "پیام یک‌کلمه‌ای"), ("image label", "لیبل کانال روی عکس"))
 
 
 def iran_day(cfg, now):
@@ -4277,6 +4389,19 @@ def run_cycle_latest(cfg, net, rules, state, state_path, dry, force=False):
             cands.append((label, st, p))
         for label, st, p in cands:                # candidates are already in random order
             tag = "%s/%d" % (label, p["id"])
+            lab_ = None
+            if p["media"] and cfg.get("skip_image_labels", True):
+                own_ = {str(cfg.get("target_channel", "")), rules.own}
+                for pid_, pcfg, _ in profiles(hub_of(cfg, state)[0], hub_of(cfg, state)[1]):
+                    own_.add(str(pcfg.get("target_channel", "")))
+                lab_ = post_image_label(cfg, net, state, own_, p)
+            if lab_:
+                log.info("[%s] skipped: another channel's id (@%s) is written on a photo", tag, lab_)
+                rec["rej"]["لیبل کانال روی عکس"] = rec["rej"].get("لیبل کانال روی عکس", 0) + 1
+                note(lab2key.get(label, ""), p["id"], "روی عکس آی‌دیِ یک کانال دیگر (@%s) نوشته شده؛ مثل لیبل/واترمارک است و ارسال نشد" % lab_)
+                if not dry:
+                    stat_add(state, cfg, "image label")
+                continue
             text = build_text(cfg, rules, p["text_html"])
             fp = text_fp(norm_for_dedupe(text, rules.own))
             fp["m"], look = media_info(net, p["media"]) if p["media"] else ([], [])
