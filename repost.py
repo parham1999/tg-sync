@@ -3709,7 +3709,19 @@ def _handle_forward(cfg, net, state, owner, msgs):
     q.append({"text": ttext, "media": [list(x) for x in media], "t": int(now), "fwd": True,
               "pid": pid, "fp": fp, "mid": msgs[0].get("message_id")})
     n = len(q)
-    tell(net, owner, "✅ پذیرفته شد و در صف ارسال قرار گرفت.\n\n"
+    lab_w = ""
+    if media and cfg.get("skip_image_labels", True):
+        try:
+            own_ = {str(cfg.get("target_channel", "")), rules.own}
+            for pid_, pcfg, _ in profiles(hub_of(cfg, state)[0], hub_of(cfg, state)[1]):
+                own_.add(str(pcfg.get("target_channel", "")))
+            lab_ = post_image_label(cfg, net, state, own_, {"media": media})
+            if lab_:
+                lab_w = ("⚠️ هشدار: روی عکس آی‌دیِ یک کانال دیگر (@%s) نوشته شده؛ مثل لیبل/واترمارک است.\n"
+                         "چون خودتان فرستادید، در صف ماند. اگر نمی‌خواهید ارسال شود «🗑 حذف از صف» را بزنید.\n\n" % lab_)
+        except Exception:
+            log.info("label check failed for a forwarded post (continuing)")
+    tell(net, owner, lab_w + "✅ پذیرفته شد و در صف ارسال قرار گرفت.\n\n"
          "📥 جایگاه در صف: %s\n"
          "🕒 در دور بعدی (یا دورهای بعدی، اگر صف پر باشد) همراه پست‌های عادی در کانال گذاشته می‌شود.\n\n"
          "اگر همین حالا لازم است، دکمه‌ی «⚡ ارسال فوری» را بزنید." % fa(n), forward_kb(pid, "q"))
