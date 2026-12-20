@@ -32,6 +32,8 @@ jobs:
           python-version: "3.12"
       - run: pip install pillow
       - run: pip install telethon || echo "telethon not installed - photos use the normal way"
+      - name: Install OCR (reads channel ids written on photos)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr || echo "tesseract not installed - the label-on-photo filter stays off"
       - name: Run the bot (stays alive about 5.5 hours, answers buttons every 20 seconds)
         env:
           CONFIG_JSON: ${{ secrets.CONFIG_JSON }}
