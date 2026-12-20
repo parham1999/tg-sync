@@ -110,6 +110,9 @@ DEFAULTS = {
     "proxy": "",                   # e.g. "http://127.0.0.1:10809" (empty = system settings)
     "source_aliases": {},           # {"sourcechannel": ["theirsecondid"]}: a second ID that a source puts under its posts is treated as ITS OWN ID (removed, yours added)
     "suggest_v2": True,             # channel suggestions that keep finding new channels (a growing map of related channels), only new + clean ones
+    "skip_tiny_text": True,        # a text-only post that is just one word / one number / emoji: a mistake of the source, never posted
+    "suggest_min_members": 100000, # suggested channels must have at least this many members
+    "suggest_min_media": 0.5,      # ... and at least this share of their recent posts must have a photo/video
     "greeting_filter": True,       # empty "date + good-morning + wishes" posts: sure ones are skipped, unsure ones go to review
     "greeting_block_score": 5,     # score at/above this: skipped without asking
     "greeting_review_score": 2,    # score at/above this (but below the block score): sent to you with Send / Reject buttons
@@ -844,6 +847,8 @@ def explain_skip(reason, post):
         return "فورواردی از کانال دیگر است"
     if reason.startswith("media type"):
         return "رسانه‌ی غیرقابل‌کپی دارد: %s" % (post.get("ukind") or "نامشخص")
+    if reason == "tiny text":
+        return "فقط یک کلمه، یک عدد یا ایموجی است (پیامِ اشتباهیِ منبع)؛ بدون عکس و ویدیو ارسال نمی‌شود"
     if reason == "empty":
         return "پست خالی است (نه متن دارد نه عکس و ویدیو)"
     m = re.match(r"greeting (spam|maybe) \((.*)\)", reason)
@@ -999,6 +1004,10 @@ def skip_reason(cfg, post):
             return "mentions another channel/bot (@%s)" % others[0]
     if cfg["skip_invite_links"] and INVITE_RE.search(post["text_html"]):
         return "contains a channel invite link"
+    if cfg.get("skip_tiny_text", True) and not post["media"]:
+        tt_ = plain(post["text_html"]).strip()
+        if tt_ and len(re.findall(r"\w+", tt_)) <= 1:
+            return "tiny text"
     if cfg.get("greeting_filter", True):
         gs, gw = greeting_score(post["text_html"])
         if gs >= int(cfg.get("greeting_block_score", 5)):
@@ -1820,8 +1829,18 @@ def is_muted(state, name):
     return (state.get("muted") or {}).get(name.lower(), 0) > time.time()
 
 
+FOREVER_DAYS = 3650
+SRC_ACTS = ("mt", "dl", "ps", "ad", "ar", "ax", "sv", "sl", "mz", "mc")
+
+
 def fmt_left(sec):
+    if sec > 1000 * 86400:
+        return "تا اطلاع بعد"
     return "%d ساعت" % max(1, round(sec / 3600)) if sec < 2 * 86400 else "%d روز" % round(sec / 86400)
+
+
+def mute_phrase(sec):
+    return "تا اطلاع بعد" if sec > 1000 * 86400 else "برای %s" % fmt_left(sec)
 
 
 def alias_name(x):
@@ -1849,35 +1868,47 @@ def alias_swap(text, name, target):
 
 
 def alias_panel(cfg, state, src, note=""):
+    """Everything about ONE source: mute (any days / until you unmute), second id, delete."""
     pre = (cfg["_pid"] + "|") if cfg.get("_pid") else ""
     al = (state.get("src_alias") or {}).get(src.lower(), [])
-    lines = [note] if note else []
+    left = (state.get("muted") or {}).get(src.lower(), 0) - time.time()
+    lines = [note, ""] if note else []
+    lines.append("📌 %s\nhttps://t.me/%s" % (src, src))
+    lines.append("")
+    lines.append(("🔇 بی‌صدا: %s" % ("تا اطلاع بعد (خودتان باز کنید)" if left > 1000 * 86400 else fmt_left(left) + " دیگر"))
+                 if left > 0 else "🟢 فعال است؛ پست‌هایش ارسال می‌شود")
+    lines.append("")
     lines.append("📎 آی‌دیِ دومِ «%s»" % src)
-    lines.append("")
     lines.append("\n".join("• " + alias_show(a) for a in al) if al else "هنوز آی‌دیِ دومی ثبت نشده.")
-    lines.append("")
-    lines.append("اگر این کانال زیر پست‌هایش آی‌دی یا لینکِ دومی هم می‌گذارد، اینجا اضافه‌اش کنید تا «تبلیغ» حساب نشود: "
-                 "مثل آی‌دیِ خودِ کانال حذف می‌شود و آی‌دیِ شما جایش می‌آید.")
-    rows = [[{"text": "➕ افزودن آی‌دی دوم", "callback_data": "ad:" + pre + src}]]
+    lines.append("(اگر این کانال زیر پست‌هایش آی‌دی یا لینکِ دومی هم می‌گذارد، اضافه‌اش کنید تا «تبلیغ» حساب نشود.)")
+    def mz(n_):
+        return "mz:%s%s~%d" % (pre, src, n_)
+    rows = [[{"text": "🔇 %s روز" % fa(n_), "callback_data": mz(n_)} for n_ in (1, 3, 7)],
+            [{"text": "🔇 %s روز" % fa(30), "callback_data": mz(30)}, {"text": "🔇 تا اطلاع بعد", "callback_data": mz(FOREVER_DAYS)}],
+            [{"text": "✏️ تعداد روز دلخواه", "callback_data": "mc:" + pre + src}]]
+    if left > 0:
+        rows.append([{"text": "🔊 باز کردن (پایان بی‌صدا)", "callback_data": mz(-1)}])
+    rows.append([{"text": "➕ افزودن آی‌دی دوم", "callback_data": "ad:" + pre + src}])
     for i, a in enumerate(al):
         rows.append([{"text": "🗑 حذف " + alias_show(a), "callback_data": "ar:%s%s~%d" % (pre, src, i)}])
-    rows.append([{"text": "↩️ برگشت به منبع‌ها", "callback_data": "sv:" + pre + "x"}])
+    rows.append([{"text": "🗑 حذف این منبع", "callback_data": "dl:" + pre + src},
+                 {"text": "↩️ برگشت", "callback_data": "sv:" + pre + "x"}])
     return "\n".join(lines), {"inline_keyboard": rows}
 
 
 def sources_view(cfg, state):
+    """One full-width button per source (the whole name fits); tapping it opens that source's own panel."""
     rows, lines = [], ["📋 منبع‌های فعلی (%d):" % len(cfg["sources"])]
     pre = (cfg["_pid"] + "|") if cfg.get("_pid") else ""
     for s in cfg["sources"]:
         left = (state.get("muted") or {}).get(s.lower(), 0) - time.time()
         al = (state.get("src_alias") or {}).get(s.lower(), [])
-        lines.append("• %s%s%s" % (s, "  🔇 بی‌صدا، %s دیگر" % fmt_left(left) if left > 0 else "",
+        lines.append("• %s%s%s" % (s, "  🔇 بی‌صدا، %s" % (fmt_left(left) if left > 1000 * 86400 else fmt_left(left) + " دیگر") if left > 0 else "",
                                    "  📎 " + "، ".join(alias_show(a) for a in al) if al else ""))
-        rows.append([{"text": ("🔊 " if left > 0 else "🔇 ") + s, "callback_data": "mt:" + pre + s},
-                     {"text": "📎%s" % (" %d" % len(al) if al else ""), "callback_data": "ps:" + pre + s},
-                     {"text": "🗑", "callback_data": "dl:" + pre + s}])
-    lines.append("\n➕ منبع جدید: لینک یا آیدی‌اش را همین‌جا بفرستید.")
-    lines.append("🔇 بی‌صدا/باز کردن • 📎 آی‌دیِ دوم • 🗑 حذف")
+        label = ("🔇 " if left > 0 else "🟢 ") + s + (" 📎%d" % len(al) if al else "")
+        rows.append([{"text": label, "callback_data": "ps:" + pre + s}])
+    lines.append("\n👆 روی نامِ هر کانال بزنید: بی‌صدا (هر چند روز یا تا اطلاع بعد)، آی‌دیِ دوم، حذف.")
+    lines.append("➕ منبع جدید: لینک یا آیدی‌اش را همین‌جا بفرستید.")
     if cfg["sources"]:
         rows.append([{"text": "🔗 لینک مستقیم همه‌ی منبع‌ها", "callback_data": "sl:" + pre + "x"}])
     return "\n".join(lines), {"inline_keyboard": rows}
@@ -1951,7 +1982,7 @@ def source_button(cfg, net, state, cb):
         except (ApiError, NetError):
             pass
         return
-    if act in ("ps", "ad", "ar", "ax", "sv"):
+    if act in ("ps", "ad", "ar", "ax", "sv", "mz", "mc"):
         return alias_button(cfg, net, state, cb, act, name)
     real = next((s for s in cfg["sources"] if s.lower() == name.lower()), None)
     note = "این کانال در لیست نیست"
@@ -1982,13 +2013,14 @@ def source_button(cfg, net, state, cb):
 def alias_button(cfg, net, state, cb, act, name):
     """📎 (ps:) panel of one source, ➕ (ad:) wait for the id, ❌ (ax:) cancel, 🗑 (ar:) remove one, ↩️ (sv:) back."""
     idx = None
-    if act == "ar":
+    if act in ("ar", "mz"):
         name, _, i_ = name.partition("~")
-        idx = int(i_) if i_.isdigit() else -1
+        idx = int(i_) if re.match(r"^-?\d+$", i_) else -2
     real = next((s for s in cfg["sources"] if s.lower() == name.lower()), None)
     note = ""
     if act == "sv":
         state.pop("await_alias", None)
+        state.pop("await_mute", None)
         text, kb = sources_view(cfg, state)
         state["await_src"] = int(time.time())
     elif not real:
@@ -1997,12 +2029,28 @@ def alias_button(cfg, net, state, cb, act, name):
     elif act == "ad":
         state["await_alias"] = {"src": real, "t": int(time.time())}
         state.pop("await_src", None)
+        state.pop("await_mute", None)
         text = ("✏️ آی‌دی یا لینکِ دومِ «%s» را همین‌جا بفرستید.\n\nمثال: @abc یا https://t.me/abc یا لینکِ دعوتِ کانال.\n"
                 "چند تا را هم می‌توانید پشت سر هم، با فاصله، بفرستید.") % real
+        kb = {"inline_keyboard": [[{"text": "❌ انصراف", "callback_data": "ax:" + ((cfg["_pid"] + "|") if cfg.get("_pid") else "") + real}]]}
+    elif act == "mc":
+        state["await_mute"] = {"src": real, "t": int(time.time())}
+        state.pop("await_src", None)
+        state.pop("await_alias", None)
+        text = "✏️ «%s» چند روز بی‌صدا شود؟\n\nفقط یک عدد بفرستید، مثلاً ۵ یا ۱۴ یا ۹۰. (برای «تا اطلاع بعد» دکمه‌ی خودش را بزنید.)" % real
         kb = {"inline_keyboard": [[{"text": "❌ انصراف", "callback_data": "ax:" + ((cfg["_pid"] + "|") if cfg.get("_pid") else "") + real}]]}
     else:
         if act == "ax":
             state.pop("await_alias", None)
+            state.pop("await_mute", None)
+        elif act == "mz":
+            mu = state.setdefault("muted", {})
+            if idx == -1:
+                mu.pop(real.lower(), None)
+                note = "🔊 %s دوباره فعال شد" % real
+            elif idx > 0:
+                mu[real.lower()] = int(time.time() + idx * 86400)
+                note = "🔇 %s %s بی‌صدا شد" % (real, mute_phrase(idx * 86400))
         elif act == "ar":
             al = state.setdefault("src_alias", {})
             cur = al.get(real.lower(), [])
@@ -2045,11 +2093,22 @@ def persian_share(texts):
     return (fa_ / float(letters)) if letters else 0.0
 
 
-def check_candidate(cfg, net, name, now):
-    """None if the channel is not good enough, else {score, sample, n}: public page, alive, Persian, mostly postable."""
+def page_members(page):
+    """Number of members written in the public page header (e.g. '12.3K subscribers'), or None."""
+    m = re.search(r'counter_value">\s*([\d.,]+)\s*([KkMm]?)\s*</span>\s*<span class="counter_type">\s*(?:subscribers|members)', page)
+    return parse_views(m.group(1), m.group(2)) if m else None
+
+
+def check_candidate(cfg, net, name, now, members=None):
+    """None if the channel is not good enough, else {score, sample, n, ms, members}: public page, alive, Persian, mostly postable,
+    big enough, and mostly photos/videos (not a text channel)."""
     try:
-        posts = parse_page(net.get(cfg["web_base"] + name))
+        page = net.get(cfg["web_base"] + name)
+        posts = parse_page(page)
     except NetError:
+        return None
+    members = members or page_members(page)
+    if int(cfg.get("suggest_min_members", 100000)) and (not members or members < int(cfg.get("suggest_min_members", 100000))):
         return None
     if len(posts) < 6:
         return None
@@ -2064,13 +2123,17 @@ def check_candidate(cfg, net, name, now):
     score = len(good) / float(len(last))
     if score < 0.5:
         return None
+    ms = sum(1 for p in last if p["media"]) / float(len(last))
+    if float(cfg.get("suggest_min_media", 0.5)) > 0 and (
+            ms < float(cfg.get("suggest_min_media", 0.5)) or sum(1 for p in last if p["media"]) < 4):
+        return None
     sample = ""
     for p in reversed(good):
         t = plain(p["text_html"]).strip().replace("\n", " ")
         sample = (t[:90] + ("…" if len(t) > 90 else "")) if t else ("[عکس]" if p["media"] else "")
         if sample:
             break
-    return {"score": score, "sample": sample, "n": len(good)}
+    return {"score": score, "sample": sample, "n": len(good), "ms": ms, "members": members}
 
 
 SUGG_STOP = set("این برای است بود شود شده کرد کنید کنند باشد اینکه همچنین بعد قبل بیشتر کمتر خیلی بسیار همه هیچ چند چون "
@@ -2258,32 +2321,39 @@ def find_suggestions_v2(cfg, net, state, want=3, budget=90):
     # 3) check a batch of channels nobody has looked at yet (results are remembered)
     pend = [n for n in g.values() if usable(n["n"].lower()) and (
         n.get("o") is None or (n.get("o") == 0 and now - n.get("k", 0) > 45 * 86400)
-        or (n.get("o") == 1 and now - n.get("k", 0) > 7 * 86400))]
+        or (n.get("o") == 1 and (now - n.get("k", 0) > 7 * 86400 or "ms" not in n)))]
     pend.sort(key=lambda n: (-(n.get("v", 0) * 2 - n.get("d", 1)), n.get("k", 0)))
     for n in pend[:14]:
         if time.time() - t0 > budget:
             break
         n["k"] = int(now)
-        ck = check_candidate(cfg, net, n["n"], now)
+        mn_ = int(cfg.get("suggest_min_members", 100000))
+        if mn_ and n.get("m") and n["m"] < mn_:
+            n["o"] = 0                                     # too small: no need to even open its page
+            continue
+        ck = check_candidate(cfg, net, n["n"], now, n.get("m"))
         if not ck:
             n["o"] = 0
             continue
+        if ck.get("members"):
+            n["m"] = ck["members"]
         ex = sugg_extras(cfg, net, state, n["n"], n.get("m"))
         if ex.get("uniq") is not None and ex["uniq"] < 0.4:
             n["o"] = 0                                     # mostly a copy of what we already post: nothing new
             continue
-        n.update(o=1, s=ck["score"], x=ck["sample"], nn=ck["n"], u=ex.get("uniq"), r=ex.get("vr"))
+        n.update(o=1, s=ck["score"], x=ck["sample"], nn=ck["n"], u=ex.get("uniq"), r=ex.get("vr"), ms=ck["ms"])
     _g_trim(g)
     # 4) show the best of everything that is good and not shown yet
     def rank(n):
         return (n.get("s", 0) + (n["u"] if n.get("u") is not None else 0.5) + min(n.get("r") or 0, 0.5)
                 + min(n.get("v", 0), 5) * 0.3 - (n.get("d", 1) - 1) * 0.2)
-    good = sorted([n for n in g.values() if n.get("o") == 1 and usable(n["n"].lower())], key=lambda n: -rank(n))
+    good = sorted([n for n in g.values() if n.get("o") == 1 and n.get("ms") is not None and usable(n["n"].lower())],
+                  key=lambda n: -rank(n))
     out = []
     for n in good[:want]:
         out.append({"name": n["n"], "title": n.get("t") or n["n"], "members": n.get("m"), "why": n.get("w", ""), "seed": "",
                     "score": n.get("s", 0), "sample": n.get("x", ""), "n": n.get("nn", 0), "uniq": n.get("u"),
-                    "vr": n.get("r"), "votes": n.get("v", 0)})
+                    "vr": n.get("r"), "votes": n.get("v", 0), "ms": n.get("ms")})
     return out, None
 
 
@@ -2336,9 +2406,9 @@ def find_suggestions(cfg, net, state, want=3, budget=75):
     for un, info in list(cands.items())[:14]:
         if time.time() - t0 > budget or len(out) >= want:
             break
-        ck = check_candidate(cfg, net, un, now)
+        ck = check_candidate(cfg, net, un, now, info.get("members"))
         if ck:
-            out.append(dict(info, name=un, **ck))
+            out.append(dict(info, name=un, **dict(ck, members=ck.get("members") or info.get("members"))))
     out.sort(key=lambda x: -x["score"])
     return out[:want], None
 
@@ -2360,6 +2430,8 @@ def send_suggestions(cfg, net, state, owner, want=3):
             lines.append("از %s کانالِ مرتبط با منبع‌هایت پیشنهاد شده" % fa(str(x["votes"])))
         if x.get("uniq") is not None:
             lines.append("تازه‌بودن برای ما: %s از پست‌های متنی‌اش تکراری نیست" % fa("%d%%" % int(x["uniq"] * 100)))
+        if x.get("ms") is not None:
+            lines.append("عکس/ویدیو دارد: %s از پست‌های اخیرش" % fa("%d%%" % int(x["ms"] * 100)))
         if x.get("vr"):
             lines.append("بازدید معمول هر پستش حدود %s اعضایش است" % fa("%d%%" % int(min(x["vr"], 9.99) * 100)))
         lines.append("از %d پست آخرش، %s به درد ما می‌خورد (بدون تبلیغ/لینک/ریپلای/فوروارد)" % (
@@ -2482,6 +2554,23 @@ def manage_command(cfg, net, state, text):
     else:
         cmd, _, arg = text.partition(" ")
         cmd, arg = cmd.split("@")[0].lower(), arg.strip()
+    am = state.get("await_mute")
+    if am:
+        if time.time() - am.get("t", 0) > 600 or text.startswith("/") or text in ALL_BTNS:
+            state.pop("await_mute", None)
+        else:
+            src_ = am.get("src", "")
+            kb_ = {"inline_keyboard": [[{"text": "❌ انصراف", "callback_data": "ax:" + ((cfg["_pid"] + "|") if cfg.get("_pid") else "") + src_}]]}
+            num = text.translate(str.maketrans("۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩٫،", "01234567890123456789.."))
+            try:
+                dd = float(num.strip())
+            except ValueError:
+                dd = 0
+            if not 0.1 <= dd <= FOREVER_DAYS:
+                return "❓ فقط یک عدد بفرستید، مثلاً ۵ (تعداد روز).", kb_
+            state.pop("await_mute", None)
+            state.setdefault("muted", {})[src_.lower()] = int(time.time() + dd * 86400)
+            return alias_panel(cfg, state, src_, "🔇 %s %s بی‌صدا شد" % (src_, mute_phrase(dd * 86400)))
     aw = state.get("await_alias")
     if aw:
         if time.time() - aw.get("t", 0) > 600 or text.startswith("/") or text in ALL_BTNS:
@@ -2503,6 +2592,7 @@ def manage_command(cfg, net, state, text):
             return alias_panel(cfg, state, src_, "✅ ثبت شد: %s" % "، ".join(alias_show(n) for n in names))
     if text == BTN_SRC or cmd == "/sources":
         state.pop("await_alias", None)
+        state.pop("await_mute", None)
         state["await_src"] = int(time.time())          # for 10 minutes a bare link / id sent here is a SOURCE
         hub_of(cfg, state)[1].pop("await_dest", None)
         t, kb = sources_view(cfg, state)
@@ -2541,11 +2631,12 @@ def manage_command(cfg, net, state, text):
         days = 1.0
         if len(parts) > 1:
             try:
-                days = min(30.0, max(0.1, float(parts[1])))
+                days = min(float(FOREVER_DAYS), max(0.1, float(parts[1])))
             except ValueError:
-                pass
+                if parts[1].lower() in ("forever", "always", "همیشه", "دائم", "دایم"):
+                    days = float(FOREVER_DAYS)
         mu[real.lower()] = int(time.time() + days * 86400)
-        return "🔇 %s برای %s بی‌صدا شد؛ در این مدت پستش ارسال نمی‌شود." % (real, fmt_left(days * 86400)), None
+        return "🔇 %s %s بی‌صدا شد؛ در این مدت پستش ارسال نمی‌شود." % (real, mute_phrase(days * 86400)), None
     if cmd in ("/ban", "/unban"):
         w = arg.strip()
         if not w:
@@ -2836,7 +2927,7 @@ def _handle_update(cfg, net, state, u):
                 fake = {"message": {"message_id": m0.get("message_id"), "chat": m0["chat"], "from": cb["from"], "text": cmd}}
                 handle_update(cfg, net, state, fake)
             return
-        if act in ("mt", "dl", "ps", "ad", "ar", "ax", "sv", "sl"):
+        if act in SRC_ACTS:
             source_button(cfg, net, state, cb)
             return
         if act in ("fw", "rm", "fn", "fq"):
@@ -3280,7 +3371,7 @@ def handle_update(cfg, net, state, u):
             return
         ps = profiles(cfg0, root)
         target = None
-        if act in ("mt", "dl", "ps", "ad", "ar", "ax", "sv", "sl") and "|" in pid:
+        if act in SRC_ACTS and "|" in pid:
             want, _, name = pid.partition("|")
             target = next((p for p in ps if p[0] == want), None)
             cb = dict(cb, data="%s:%s" % (act, name))
